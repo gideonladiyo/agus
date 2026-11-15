@@ -126,11 +126,13 @@ class WarzoneService:
             sunday_date = end_dt.date()
         return monday_date.strftime("%d %b %Y"), sunday_date.strftime("%d %b %Y")
 
-    def get_warzone_predict(self, server="jp", id="current") -> dict:
+    def get_warzone_predict(self, server="jp", id="current", challenge=None) -> dict:
         if not self.zones_by_id:
             self._load_zones_db()
 
-        response = self.api_service.warzone_current(server=server, id=id)
+        response = self.api_service.warzone_current(
+            server=server, id=id, challenge=challenge or baseConfig.wzPredictChallenge
+        )
         wz = response["data"]["warzone"]
 
         monday_str, sunday_str = self.format_cycle_dates_wib(wz["start"], wz["end"])
@@ -170,7 +172,7 @@ class WarzoneService:
     def get_cn_warzone_predict(self, id="current") -> dict:
         return self.get_warzone_predict(server="cn", id=id)
 
-    def get_warzone_sheet_data(self, server="jp", id="current") -> dict:
+    def get_warzone_sheet_data(self, server="jp", id="current", challenge=None) -> dict:
         """
         Ambil data warzone berdasarkan server ('jp' atau 'cn') dan activity id ('current' atau angka),
         terjemahkan zone, buffs (Environment), weathers (Buff), elemen, tipe, dan logo URL.
@@ -180,7 +182,9 @@ class WarzoneService:
         if not self.logo_by_buff_id or not self.weather_map or not self.elem_by_buff_id:
             self._load_logo_and_weather_maps()
 
-        response = self.api_service.warzone_current(server=server, id=id)
+        response = self.api_service.warzone_current(
+            server=server, id=id, challenge=challenge or baseConfig.wzPredictChallenge
+        )
         wz = response["data"]["warzone"]
         activities_range = response["data"].get("activities", {})
 
