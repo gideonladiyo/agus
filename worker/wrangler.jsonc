@@ -13,7 +13,7 @@
     ]
   },
   "vars": {
-    "DISCORD_PUBLIC_KEY": "1419976144501080125",
+    "DISCORD_PUBLIC_KEY": "1e1412bfd31c83abb479690d3255b92f91bd9fb0b847c6fba0a1220208ed5851",
     "GITHUB_REPO": "gideonladiyo/agus",
     // Ubah ke "true" setelah bot lama dimatikan, supaya prediksi tidak terkirim dobel.
     "SEND_PREDICTION": "false"
