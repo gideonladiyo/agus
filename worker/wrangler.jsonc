@@ -13,7 +13,7 @@
     ]
   },
   "vars": {
-    "DISCORD_PUBLIC_KEY": "ISI_PUBLIC_KEY",
+    "DISCORD_PUBLIC_KEY": "1419976144501080125",
     "GITHUB_REPO": "gideonladiyo/agus",
     // Ubah ke "true" setelah bot lama dimatikan, supaya prediksi tidak terkirim dobel.
     "SEND_PREDICTION": "false"
