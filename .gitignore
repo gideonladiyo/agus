@@ -7,3 +7,7 @@ outputs/
 .factory/
 credentials/
 *.sa.json
+
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars

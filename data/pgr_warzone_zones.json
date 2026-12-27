@@ -2,12 +2,12 @@
   "metadata": {
     "server": "ap",
     "target_range": [
-      1,
-      465
+      246,
+      473
     ],
-    "valid_activities_found": 220,
-    "total_unique_zones": 90,
-    "generated_at": "2026-10-26T06:44:34.598389Z",
+    "valid_activities_found": 228,
+    "total_unique_zones": 105,
+    "generated_at": "2026-12-27T06:30:37.800515Z",
     "usage_notes": {
       "by_id": "Gunakan untuk pencocokan instan O(1) berdasarkan zone_id (misal: data.by_id[str(zone_id)])",
       "by_name": "Gunakan untuk mencari zone_id berdasarkan nama zona (misal: data.by_name['Laser Alloy'])",
@@ -30,7 +30,7 @@
           "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
         }
       ],
-      "total_appearances": 20,
+      "total_appearances": 21,
       "appearances": [
         262,
         269,
@@ -51,20 +51,21 @@
         428,
         448,
         455,
-        465
+        465,
+        468
       ],
       "weathers": [
-        {
-          "name": "Scarred Notion",
-          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon15"
-        },
         {
           "name": "Frost Lag Calculation",
           "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon03"
+        },
+        {
+          "name": "Scarred Notion",
+          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon15"
         },
         {
           "name": "Extreme Strike",
@@ -73,16 +74,16 @@
           "background": "image/uiarena/uiarenabufficon09"
         },
         {
-          "name": "Valley Echos",
-          "description": "The character gains 80% CRIT DMG dealt for 8s every time when healed. Duration resets every time it is triggered.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon20"
-        },
-        {
           "name": "Thunderous Lightning",
           "description": "Upon entering the field, the character gains 50% Lightning DMG Bonus for 3s and 30% Lightning DMG Bonus for 5s after casting the Signature Move.",
           "icon": "image/iconaffix/iconaffixleidianup",
           "background": "image/uiarena/uiarenabufficon07"
+        },
+        {
+          "name": "Valley Echos",
+          "description": "The character gains 80% CRIT DMG dealt for 8s every time when healed. Duration resets every time it is triggered.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon20"
         },
         {
           "name": "Astral Atlas",
@@ -127,7 +128,7 @@
           "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 465
+      "latest_activity": 468
     },
     "2": {
       "id": 2,
@@ -164,16 +165,16 @@
       ],
       "weathers": [
         {
-          "name": "Scarred Notion",
-          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon15"
-        },
-        {
           "name": "Fire of Enlightenment",
           "description": "3-Pings performed within 8s after the character enters the battlefield deal 50% more Fire DMG.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon16"
+        },
+        {
+          "name": "Scarred Notion",
+          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon15"
         },
         {
           "name": "Cold Frost",
@@ -234,7 +235,7 @@
           "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
         }
       ],
-      "total_appearances": 18,
+      "total_appearances": 19,
       "appearances": [
         248,
         256,
@@ -253,7 +254,8 @@
         372,
         403,
         412,
-        441
+        441,
+        473
       ],
       "weathers": [
         {
@@ -269,16 +271,16 @@
           "background": "image/uiarena/uiarenabufficon01"
         },
         {
-          "name": "Blazing Furnace",
-          "description": "Every time upon dealing damage via Basic Attack, gains 5% Signature Move Extra DMG Bonus for 3s. Can be stacked up to 15 times. The duration will refresh whenever it is triggered.",
-          "icon": "image/iconaffix/iconaffixhuoyanup",
-          "background": "image/uiarena/uiarenabufficon08"
-        },
-        {
           "name": "Astral Atlas",
           "description": "The character deals 15% more Ice DMG after a 3-Ping. Stacks up to 4 times. Lasts 8s. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon17"
+        },
+        {
+          "name": "Blazing Furnace",
+          "description": "Every time upon dealing damage via Basic Attack, gains 5% Signature Move Extra DMG Bonus for 3s. Can be stacked up to 15 times. The duration will refresh whenever it is triggered.",
+          "icon": "image/iconaffix/iconaffixhuoyanup",
+          "background": "image/uiarena/uiarenabufficon08"
         },
         {
           "name": "Scorching Flame",
@@ -293,16 +295,16 @@
           "background": "image/uiarena/uiarenabufficon16"
         },
         {
-          "name": "Depths of the Sea",
-          "description": "Every ping of the character will make them deal 25% more Dark DMG for 8s. Can be stacked up to 4 times.",
-          "icon": "image/iconaffix/iconaffixannengup",
-          "background": "image/uiarena/uiarenabufficon21"
-        },
-        {
           "name": "Cold Frost",
           "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon06"
+        },
+        {
+          "name": "Depths of the Sea",
+          "description": "Every ping of the character will make them deal 25% more Dark DMG for 8s. Can be stacked up to 4 times.",
+          "icon": "image/iconaffix/iconaffixannengup",
+          "background": "image/uiarena/uiarenabufficon21"
         },
         {
           "name": "Electro Rage",
@@ -335,7 +337,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 441
+      "latest_activity": 473
     },
     "4": {
       "id": 4,
@@ -384,16 +386,16 @@
           "background": "image/uiarena/uiarenabufficon05"
         },
         {
-          "name": "Thunder Unbounded",
-          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon18"
-        },
-        {
           "name": "Thunderous Lightning",
           "description": "Upon entering the field, the character gains 50% Lightning DMG Bonus for 3s and 30% Lightning DMG Bonus for 5s after casting the Signature Move.",
           "icon": "image/iconaffix/iconaffixleidianup",
           "background": "image/uiarena/uiarenabufficon07"
+        },
+        {
+          "name": "Thunder Unbounded",
+          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon18"
         },
         {
           "name": "Electro Rage",
@@ -448,7 +450,7 @@
           "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
         }
       ],
-      "total_appearances": 17,
+      "total_appearances": 18,
       "appearances": [
         246,
         258,
@@ -466,7 +468,8 @@
         409,
         414,
         420,
-        451
+        451,
+        469
       ],
       "weathers": [
         {
@@ -476,16 +479,16 @@
           "background": "image/uiarena/uiarenabufficon04"
         },
         {
-          "name": "Azure Star",
-          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon02"
-        },
-        {
           "name": "Dark Regeneration",
           "description": "After healing, Dark DMG of Signature Moves is increased by 30% for both the healer and the healed unit.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon13"
+        },
+        {
+          "name": "Azure Star",
+          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon02"
         },
         {
           "name": "Blazing Radiance",
@@ -500,16 +503,16 @@
           "background": "image/uiarena/uiarenabufficon01"
         },
         {
-          "name": "Thunder Unbounded",
-          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon18"
-        },
-        {
           "name": "Fire of Enlightenment",
           "description": "3-Pings performed within 8s after the character enters the battlefield deal 50% more Fire DMG.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon16"
+        },
+        {
+          "name": "Thunder Unbounded",
+          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon18"
         },
         {
           "name": "Cold Frost",
@@ -528,9 +531,15 @@
           "description": "The character has 30% higher Dark DMG dealt for 12s after entering the battlefield. Each 3-Ping will increase the Dark DMG dealt by another 10%. The effect lasts 8s. Max 3 stacks.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon21"
+        },
+        {
+          "name": "Nightbound Engraving",
+          "description": "Character gains a 60% Dark DMG Bonus for 12s after entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixannengup",
+          "background": "image/uiarena/uiarenabufficon21"
         }
       ],
-      "latest_activity": 451
+      "latest_activity": 469
     },
     "6": {
       "id": 6,
@@ -610,16 +619,16 @@
           "background": "image/uiarena/uiarenabufficon20"
         },
         {
-          "name": "Nightflyer's Tap",
-          "description": "After pinging a Signal Orb, the character's CRIT DMG increases by 80% for 6s.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon25"
-        },
-        {
           "name": "Primary Stack",
           "description": "Nihil DMG increases by 60% for 8s after the character casting Signature. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixnihilityup",
           "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Nightflyer's Tap",
+          "description": "After pinging a Signal Orb, the character's CRIT DMG increases by 80% for 6s.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon25"
         },
         {
           "name": "Shattering Soprano",
@@ -656,7 +665,7 @@
           "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
         }
       ],
-      "total_appearances": 30,
+      "total_appearances": 31,
       "appearances": [
         250,
         262,
@@ -687,7 +696,8 @@
         425,
         434,
         445,
-        464
+        464,
+        467
       ],
       "weathers": [
         {
@@ -695,6 +705,12 @@
           "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon06"
+        },
+        {
+          "name": "Frost Lag Calculation",
+          "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration.",
+          "icon": "image/iconaffix/iconaffixbingshuangup",
+          "background": "image/uiarena/uiarenabufficon03"
         },
         {
           "name": "Astral Atlas",
@@ -707,12 +723,6 @@
           "description": "After healing, Dark DMG of Signature Moves is increased by 30% for both the healer and the healed unit.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon13"
-        },
-        {
-          "name": "Frost Lag Calculation",
-          "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration.",
-          "icon": "image/iconaffix/iconaffixbingshuangup",
-          "background": "image/uiarena/uiarenabufficon03"
         },
         {
           "name": "Extreme Strike",
@@ -757,7 +767,7 @@
           "background": "image/uiarena/uiarenabufficon23"
         }
       ],
-      "latest_activity": 464
+      "latest_activity": 467
     },
     "8": {
       "id": 8,
@@ -867,7 +877,7 @@
           "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
         }
       ],
-      "total_appearances": 26,
+      "total_appearances": 28,
       "appearances": [
         248,
         258,
@@ -894,7 +904,9 @@
         430,
         451,
         454,
-        457
+        457,
+        466,
+        468
       ],
       "weathers": [
         {
@@ -904,16 +916,16 @@
           "background": "image/uiarena/uiarenabufficon07"
         },
         {
-          "name": "Azure Star",
-          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon02"
-        },
-        {
           "name": "Scarred Notion",
           "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
           "icon": "image/iconaffix/iconaffixwuliup",
           "background": "image/uiarena/uiarenabufficon15"
+        },
+        {
+          "name": "Azure Star",
+          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon02"
         },
         {
           "name": "Blazing Radiance",
@@ -964,7 +976,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 457
+      "latest_activity": 468
     },
     "10": {
       "id": 10,
@@ -980,7 +992,7 @@
           "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
         }
       ],
-      "total_appearances": 23,
+      "total_appearances": 24,
       "appearances": [
         256,
         271,
@@ -1004,7 +1016,8 @@
         428,
         435,
         444,
-        461
+        461,
+        472
       ],
       "weathers": [
         {
@@ -1074,7 +1087,7 @@
           "background": "image/uiarena/uiarenabufficon21"
         }
       ],
-      "latest_activity": 461
+      "latest_activity": 472
     },
     "11": {
       "id": 11,
@@ -1185,7 +1198,7 @@
           "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
         }
       ],
-      "total_appearances": 21,
+      "total_appearances": 22,
       "appearances": [
         257,
         268,
@@ -1207,7 +1220,8 @@
         436,
         448,
         455,
-        461
+        461,
+        470
       ],
       "weathers": [
         {
@@ -1271,7 +1285,7 @@
           "background": "image/uiarena/uiarenabufficon23"
         }
       ],
-      "latest_activity": 461
+      "latest_activity": 470
     },
     "13": {
       "id": 13,
@@ -1287,7 +1301,7 @@
           "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
         }
       ],
-      "total_appearances": 24,
+      "total_appearances": 25,
       "appearances": [
         251,
         259,
@@ -1312,7 +1326,8 @@
         435,
         442,
         457,
-        465
+        465,
+        467
       ],
       "weathers": [
         {
@@ -1376,7 +1391,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 465
+      "latest_activity": 467
     },
     "14": {
       "id": 14,
@@ -1392,7 +1407,7 @@
           "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
         }
       ],
-      "total_appearances": 24,
+      "total_appearances": 25,
       "appearances": [
         253,
         263,
@@ -1417,7 +1432,8 @@
         419,
         426,
         443,
-        450
+        450,
+        471
       ],
       "weathers": [
         {
@@ -1473,9 +1489,15 @@
           "description": "Lightning DMG increases by 30% for 8s after the character casts Signature. Each ping made increases Lightning DMG by 10% for 8s. Max 3 stacks.",
           "icon": "image/iconaffix/iconaffixleidianup",
           "background": "image/uiarena/uiarenabufficon19"
+        },
+        {
+          "name": "Thunderous Dawn",
+          "description": "Character gains a 30% Lightning DMG Bonus for 12s after entering the battlefield. Each 3-Ping additionally increases Lightning DMG by 10% for 8s, stacking up to 3 times.",
+          "icon": "image/iconaffix/iconaffixdianshuup",
+          "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 450
+      "latest_activity": 471
     },
     "15": {
       "id": 15,
@@ -1593,7 +1615,7 @@
           "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
         }
       ],
-      "total_appearances": 14,
+      "total_appearances": 15,
       "appearances": [
         249,
         257,
@@ -1608,7 +1630,8 @@
         361,
         371,
         427,
-        431
+        431,
+        471
       ],
       "weathers": [
         {
@@ -1664,9 +1687,15 @@
           "description": "Each time the character casts a Signal Orb Skill, CRIT DMG increases by 20% for 8s. Can be stacked up to 4 times.",
           "icon": "image/iconaffix/iconaffixwuliup",
           "background": "image/uiarena/uiarenabufficon25"
+        },
+        {
+          "name": "Rending Edge",
+          "description": "The character deals 80% more CRIT DMG for 15s after being switched in. Duration resets every time it is triggered.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 431
+      "latest_activity": 471
     },
     "22": {
       "id": 22,
@@ -1716,16 +1745,16 @@
           "background": "image/uiarena/uiarenabufficon16"
         },
         {
-          "name": "Cold Frost",
-          "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
-          "icon": "image/iconaffix/iconaffixbingshuangup",
-          "background": "image/uiarena/uiarenabufficon06"
-        },
-        {
           "name": "Astral Atlas",
           "description": "The character deals 15% more Ice DMG after a 3-Ping. Stacks up to 4 times. Lasts 8s. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon17"
+        },
+        {
+          "name": "Cold Frost",
+          "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
+          "icon": "image/iconaffix/iconaffixbingshuangup",
+          "background": "image/uiarena/uiarenabufficon06"
         },
         {
           "name": "Valley Echos",
@@ -1746,16 +1775,16 @@
           "background": "image/uiarena/uiarenabufficon22"
         },
         {
-          "name": "Electro Rage",
-          "description": "Character gains an 80% Lightning DMG bonus for 8s every upon entering the battlefield.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon19"
-        },
-        {
           "name": "Blazing Radiance",
           "description": "Basic Attack DMG increases by 15% for 8s upon a 3-Ping, stacking up to 4 times.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon14"
+        },
+        {
+          "name": "Electro Rage",
+          "description": "Character gains an 80% Lightning DMG bonus for 8s every upon entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon19"
         },
         {
           "name": "Abrupt Blizzard",
@@ -1786,7 +1815,7 @@
           "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
         }
       ],
-      "total_appearances": 18,
+      "total_appearances": 19,
       "appearances": [
         253,
         261,
@@ -1805,7 +1834,8 @@
         415,
         444,
         446,
-        462
+        462,
+        470
       ],
       "weathers": [
         {
@@ -1875,7 +1905,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 462
+      "latest_activity": 470
     },
     "24": {
       "id": 24,
@@ -2089,7 +2119,7 @@
           "description": "Nihil DMG increases."
         }
       ],
-      "total_appearances": 9,
+      "total_appearances": 12,
       "appearances": [
         368,
         381,
@@ -2099,7 +2129,10 @@
         426,
         429,
         434,
-        456
+        456,
+        469,
+        472,
+        473
       ],
       "weathers": [
         {
@@ -2121,7 +2154,7 @@
           "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 456
+      "latest_activity": 473
     },
     "27": {
       "id": 27,
@@ -2194,10 +2227,11 @@
           "description": "Nihil DMG increases."
         }
       ],
-      "total_appearances": 2,
+      "total_appearances": 3,
       "appearances": [
         405,
-        415
+        415,
+        466
       ],
       "weathers": [
         {
@@ -2205,9 +2239,15 @@
           "description": "Character gains a 60% Nihil DMG Bonus for 18s after entering the battlefield.",
           "icon": "image/iconaffix/iconaffixnihilityup",
           "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Primary Stack",
+          "description": "Nihil DMG increases by 60% for 8s after the character casting Signature. Duration resets every time the effect is triggered.",
+          "icon": "image/iconaffix/iconaffixnihilityup",
+          "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 415
+      "latest_activity": 466
     },
     "29": {
       "id": 29,
@@ -2694,11 +2734,12 @@
           "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
         }
       ],
-      "total_appearances": 3,
+      "total_appearances": 4,
       "appearances": [
         385,
         395,
-        398
+        398,
+        466
       ],
       "weathers": [
         {
@@ -2714,7 +2755,7 @@
           "background": "image/uiarena/uiarenabufficon25"
         }
       ],
-      "latest_activity": 398
+      "latest_activity": 466
     },
     "41": {
       "id": 41,
@@ -3024,6 +3065,56 @@
       ],
       "latest_activity": 394
     },
+    "48": {
+      "id": 48,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Every 3 waves, enemies gain Equilibrium Field.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
+    "49": {
+      "id": 49,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Ice DMG greatly increases, Glaciation DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4002,
+          "name": "Crimson Frostland",
+          "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
+    },
     "50": {
       "id": 50,
       "name": "Entropic Distortion",
@@ -3102,6 +3193,31 @@
         }
       ],
       "latest_activity": 409
+    },
+    "52": {
+      "id": 52,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Fire DMG greatly increases, Ignition DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4003,
+          "name": "Loop of Fire",
+          "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
     },
     "54": {
       "id": 54,
@@ -3194,6 +3310,56 @@
       ],
       "latest_activity": 422
     },
+    "56": {
+      "id": 56,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Fire DMG greatly increases, Ignition DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4003,
+          "name": "Loop of Fire",
+          "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
+    "57": {
+      "id": 57,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Every 3 waves, enemies gain Equilibrium Field.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        },
+        {
+          "id": 4143,
+          "name": "Gelid Tower",
+          "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
+    },
     "58": {
       "id": 58,
       "name": "Entropic Distortion",
@@ -3239,6 +3405,70 @@
         }
       ],
       "latest_activity": 458
+    },
+    "60": {
+      "id": 60,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        },
+        {
+          "id": 4143,
+          "name": "Gelid Tower",
+          "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
+    },
+    "61": {
+      "id": 61,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Fire DMG slightly increases, Ignition DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4161,
+          "name": "Molten Chasm",
+          "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        473
+      ],
+      "weathers": [
+        {
+          "name": "Flame Resurged",
+          "description": "Characters carrying Ignition Effect deal 30% more Fire DMG and 40% more Ignition DMG.",
+          "icon": "image/iconaffix/iconaffixfenshaoup",
+          "background": "image/uiarena/uiarenabufficon12"
+        },
+        {
+          "name": "Blade Will",
+          "description": "The character deals 5% more Physical DMG for each Signal Orb pinged, stacking up to 8 times and lasting for 8s. Duration resets every time the effect is triggered. The character Ultima deals 40% more damage through Ultima Slash.",
+          "icon": "image/iconaffix/iconaffixzhanjiup",
+          "background": "image/uiarena/uiarenabufficon25"
+        }
+      ],
+      "latest_activity": 473
     },
     "62": {
       "id": 62,
@@ -3540,6 +3770,31 @@
       ],
       "latest_activity": 408
     },
+    "70": {
+      "id": 70,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Fire DMG greatly increases, Ignition DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4003,
+          "name": "Loop of Fire",
+          "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
     "71": {
       "id": 71,
       "name": "Entropic Distortion",
@@ -3657,6 +3912,31 @@
       ],
       "latest_activity": 415
     },
+    "74": {
+      "id": 74,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Dark DMG greatly increases, Darkflow DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4005,
+          "name": "Shadow Forest",
+          "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
     "75": {
       "id": 75,
       "name": "Entropic Distortion",
@@ -3723,8 +4003,8 @@
       ],
       "weathers": [
         {
-          "name": "Thunderclap",
-          "description": "The character deals 20% more Fire DMG for 8s every after a 3-Ping. This effect can stack up to 3 times. Duration resets every time the effect is triggered.",
+          "name": "Scorching Valor",
+          "description": "The character deals 10% more Fire DMG for each Signal Orb pinged, stacking up to 6 times and lasting for 8s. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon12"
         },
@@ -3735,8 +4015,8 @@
           "background": "image/uiarena/uiarenabufficon12"
         },
         {
-          "name": "Scorching Valor",
-          "description": "The character deals 10% more Fire DMG for each Signal Orb pinged, stacking up to 6 times and lasting for 8s. Duration resets every time the effect is triggered.",
+          "name": "Thunderclap",
+          "description": "The character deals 20% more Fire DMG for 8s every after a 3-Ping. This effect can stack up to 3 times. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon12"
         }
@@ -3762,9 +4042,10 @@
           "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
         }
       ],
-      "total_appearances": 1,
+      "total_appearances": 2,
       "appearances": [
-        453
+        453,
+        469
       ],
       "weathers": [
         {
@@ -3780,7 +4061,32 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 453
+      "latest_activity": 469
+    },
+    "79": {
+      "id": 79,
+      "name": "Entropic Distortion",
+      "description": "Joint Operation: Refresh multiple Normal and Elite enemies",
+      "buffDescription": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4004,
+          "name": "Laser Alloy",
+          "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
     },
     "81": {
       "id": 81,
@@ -4348,6 +4654,45 @@
       ],
       "latest_activity": 463
     },
+    "110": {
+      "id": 110,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Physical DMG greatly increases, Ultima Slash DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4001,
+          "name": "Machine Factory",
+          "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        472
+      ],
+      "weathers": [
+        {
+          "name": "Rending Edge",
+          "description": "The character deals 80% more CRIT DMG for 15s after being switched in. Duration resets every time it is triggered.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Hyper Charge",
+          "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam.",
+          "icon": "image/iconaffix/iconaffixdianshuup",
+          "background": "image/uiarena/uiarenabufficon12"
+        }
+      ],
+      "latest_activity": 472
+    },
     "114": {
       "id": 114,
       "name": "Entropic Distortion",
@@ -4634,6 +4979,45 @@
       ],
       "latest_activity": 444
     },
+    "138": {
+      "id": 138,
+      "name": "Entropic Distortion",
+      "description": "Joint Operation: Refresh multiple Normal and Elite enemies",
+      "buffDescription": "Every 3 waves, enemies gain Equilibrium Field.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        },
+        {
+          "id": 4175,
+          "name": "Shadowed Rift",
+          "description": "Dark DMG slightly increases, Darkflow DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        470
+      ],
+      "weathers": [
+        {
+          "name": "Raven's Dirge",
+          "description": "Character deals 30% more Nihil DMG for 12s after entering the battlefield. After casting Signature Move, Nihil DMG increases by 30% for 12s.",
+          "icon": "image/iconaffix/iconaffixnihilityup",
+          "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Twilight Chasm",
+          "description": "The character deals 30% more Dark DMG and 40% more Darkflow DMG.",
+          "icon": "image/iconaffix/iconaffixanyanup",
+          "background": "image/uiarena/uiarenabufficon21"
+        }
+      ],
+      "latest_activity": 470
+    },
     "142": {
       "id": 142,
       "name": "Entropic Distortion",
@@ -4672,6 +5056,45 @@
         }
       ],
       "latest_activity": 433
+    },
+    "151": {
+      "id": 151,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        467
+      ],
+      "weathers": [
+        {
+          "name": "Hyper Charge",
+          "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam.",
+          "icon": "image/iconaffix/iconaffixdianshuup",
+          "background": "image/uiarena/uiarenabufficon12"
+        },
+        {
+          "name": "Blade Will",
+          "description": "The character deals 5% more Physical DMG for each Signal Orb pinged, stacking up to 8 times and lasting for 8s. Duration resets every time the effect is triggered. The character Ultima deals 40% more damage through Ultima Slash.",
+          "icon": "image/iconaffix/iconaffixzhanjiup",
+          "background": "image/uiarena/uiarenabufficon25"
+        }
+      ],
+      "latest_activity": 467
     },
     "161": {
       "id": 161,
@@ -4750,6 +5173,45 @@
         }
       ],
       "latest_activity": 443
+    },
+    "182": {
+      "id": 182,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Fire DMG slightly increases, Ignition DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4161,
+          "name": "Molten Chasm",
+          "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
+        },
+        {
+          "id": 4143,
+          "name": "Gelid Tower",
+          "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        468
+      ],
+      "weathers": [
+        {
+          "name": "Flame Resurged",
+          "description": "Characters carrying Ignition Effect deal 30% more Fire DMG and 40% more Ignition DMG.",
+          "icon": "image/iconaffix/iconaffixfenshaoup",
+          "background": "image/uiarena/uiarenabufficon12"
+        },
+        {
+          "name": "Harrowing Freeze",
+          "description": "Character gains a 60% Glaciation DMG Bonus for 12s after entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixfubingup",
+          "background": "image/uiarena/uiarenabufficon24"
+        }
+      ],
+      "latest_activity": 468
     },
     "189": {
       "id": 189,
@@ -4984,6 +5446,45 @@
         }
       ],
       "latest_activity": 438
+    },
+    "236": {
+      "id": 236,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Dark DMG greatly increases, Darkflow DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4005,
+          "name": "Shadow Forest",
+          "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
+        },
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        471
+      ],
+      "weathers": [
+        {
+          "name": "Nightbound Engraving",
+          "description": "Character gains a 60% Dark DMG Bonus for 12s after entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixannengup",
+          "background": "image/uiarena/uiarenabufficon21"
+        },
+        {
+          "name": "Raven's Dirge",
+          "description": "Character deals 30% more Nihil DMG for 12s after entering the battlefield. After casting Signature Move, Nihil DMG increases by 30% for 12s.",
+          "icon": "image/iconaffix/iconaffixnihilityup",
+          "background": "image/uiarena/uiarenabufficon24"
+        }
+      ],
+      "latest_activity": 471
     }
   },
   "by_name": {
@@ -5042,11 +5543,18 @@
       45,
       46,
       47,
+      48,
+      49,
       50,
       51,
+      52,
       54,
       55,
+      56,
+      57,
       58,
+      60,
+      61,
       62,
       63,
       65,
@@ -5054,12 +5562,15 @@
       67,
       68,
       69,
+      70,
       71,
       72,
       73,
+      74,
       75,
       77,
       78,
+      79,
       81,
       82,
       83,
@@ -5074,6 +5585,7 @@
       93,
       94,
       101,
+      110,
       114,
       117,
       118,
@@ -5081,15 +5593,19 @@
       131,
       134,
       135,
+      138,
       142,
+      151,
       161,
       174,
+      182,
       189,
       214,
       220,
       222,
       224,
-      233
+      233,
+      236
     ]
   },
   "by_element": {
@@ -5136,11 +5652,18 @@
       45,
       46,
       47,
+      48,
+      49,
       50,
       51,
+      52,
       54,
       55,
+      56,
+      57,
       58,
+      60,
+      61,
       62,
       63,
       65,
@@ -5148,12 +5671,15 @@
       67,
       68,
       69,
+      70,
       71,
       72,
       73,
+      74,
       75,
       77,
       78,
+      79,
       81,
       82,
       83,
@@ -5168,6 +5694,7 @@
       93,
       94,
       101,
+      110,
       114,
       117,
       118,
@@ -5175,15 +5702,19 @@
       131,
       134,
       135,
+      138,
       142,
+      151,
       161,
       174,
+      182,
       189,
       214,
       220,
       222,
       224,
-      233
+      233,
+      236
     ]
   },
   "list": [
@@ -5201,7 +5732,7 @@
           "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
         }
       ],
-      "total_appearances": 20,
+      "total_appearances": 21,
       "appearances": [
         262,
         269,
@@ -5222,20 +5753,21 @@
         428,
         448,
         455,
-        465
+        465,
+        468
       ],
       "weathers": [
-        {
-          "name": "Scarred Notion",
-          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon15"
-        },
         {
           "name": "Frost Lag Calculation",
           "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon03"
+        },
+        {
+          "name": "Scarred Notion",
+          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon15"
         },
         {
           "name": "Extreme Strike",
@@ -5244,16 +5776,16 @@
           "background": "image/uiarena/uiarenabufficon09"
         },
         {
-          "name": "Valley Echos",
-          "description": "The character gains 80% CRIT DMG dealt for 8s every time when healed. Duration resets every time it is triggered.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon20"
-        },
-        {
           "name": "Thunderous Lightning",
           "description": "Upon entering the field, the character gains 50% Lightning DMG Bonus for 3s and 30% Lightning DMG Bonus for 5s after casting the Signature Move.",
           "icon": "image/iconaffix/iconaffixleidianup",
           "background": "image/uiarena/uiarenabufficon07"
+        },
+        {
+          "name": "Valley Echos",
+          "description": "The character gains 80% CRIT DMG dealt for 8s every time when healed. Duration resets every time it is triggered.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon20"
         },
         {
           "name": "Astral Atlas",
@@ -5298,7 +5830,7 @@
           "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 465
+      "latest_activity": 468
     },
     {
       "id": 2,
@@ -5335,16 +5867,16 @@
       ],
       "weathers": [
         {
-          "name": "Scarred Notion",
-          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon15"
-        },
-        {
           "name": "Fire of Enlightenment",
           "description": "3-Pings performed within 8s after the character enters the battlefield deal 50% more Fire DMG.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon16"
+        },
+        {
+          "name": "Scarred Notion",
+          "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon15"
         },
         {
           "name": "Cold Frost",
@@ -5405,7 +5937,7 @@
           "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
         }
       ],
-      "total_appearances": 18,
+      "total_appearances": 19,
       "appearances": [
         248,
         256,
@@ -5424,7 +5956,8 @@
         372,
         403,
         412,
-        441
+        441,
+        473
       ],
       "weathers": [
         {
@@ -5440,16 +5973,16 @@
           "background": "image/uiarena/uiarenabufficon01"
         },
         {
-          "name": "Blazing Furnace",
-          "description": "Every time upon dealing damage via Basic Attack, gains 5% Signature Move Extra DMG Bonus for 3s. Can be stacked up to 15 times. The duration will refresh whenever it is triggered.",
-          "icon": "image/iconaffix/iconaffixhuoyanup",
-          "background": "image/uiarena/uiarenabufficon08"
-        },
-        {
           "name": "Astral Atlas",
           "description": "The character deals 15% more Ice DMG after a 3-Ping. Stacks up to 4 times. Lasts 8s. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon17"
+        },
+        {
+          "name": "Blazing Furnace",
+          "description": "Every time upon dealing damage via Basic Attack, gains 5% Signature Move Extra DMG Bonus for 3s. Can be stacked up to 15 times. The duration will refresh whenever it is triggered.",
+          "icon": "image/iconaffix/iconaffixhuoyanup",
+          "background": "image/uiarena/uiarenabufficon08"
         },
         {
           "name": "Scorching Flame",
@@ -5464,16 +5997,16 @@
           "background": "image/uiarena/uiarenabufficon16"
         },
         {
-          "name": "Depths of the Sea",
-          "description": "Every ping of the character will make them deal 25% more Dark DMG for 8s. Can be stacked up to 4 times.",
-          "icon": "image/iconaffix/iconaffixannengup",
-          "background": "image/uiarena/uiarenabufficon21"
-        },
-        {
           "name": "Cold Frost",
           "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon06"
+        },
+        {
+          "name": "Depths of the Sea",
+          "description": "Every ping of the character will make them deal 25% more Dark DMG for 8s. Can be stacked up to 4 times.",
+          "icon": "image/iconaffix/iconaffixannengup",
+          "background": "image/uiarena/uiarenabufficon21"
         },
         {
           "name": "Electro Rage",
@@ -5506,7 +6039,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 441
+      "latest_activity": 473
     },
     {
       "id": 4,
@@ -5555,16 +6088,16 @@
           "background": "image/uiarena/uiarenabufficon05"
         },
         {
-          "name": "Thunder Unbounded",
-          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon18"
-        },
-        {
           "name": "Thunderous Lightning",
           "description": "Upon entering the field, the character gains 50% Lightning DMG Bonus for 3s and 30% Lightning DMG Bonus for 5s after casting the Signature Move.",
           "icon": "image/iconaffix/iconaffixleidianup",
           "background": "image/uiarena/uiarenabufficon07"
+        },
+        {
+          "name": "Thunder Unbounded",
+          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon18"
         },
         {
           "name": "Electro Rage",
@@ -5619,7 +6152,7 @@
           "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
         }
       ],
-      "total_appearances": 17,
+      "total_appearances": 18,
       "appearances": [
         246,
         258,
@@ -5637,7 +6170,8 @@
         409,
         414,
         420,
-        451
+        451,
+        469
       ],
       "weathers": [
         {
@@ -5647,16 +6181,16 @@
           "background": "image/uiarena/uiarenabufficon04"
         },
         {
-          "name": "Azure Star",
-          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon02"
-        },
-        {
           "name": "Dark Regeneration",
           "description": "After healing, Dark DMG of Signature Moves is increased by 30% for both the healer and the healed unit.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon13"
+        },
+        {
+          "name": "Azure Star",
+          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon02"
         },
         {
           "name": "Blazing Radiance",
@@ -5671,16 +6205,16 @@
           "background": "image/uiarena/uiarenabufficon01"
         },
         {
-          "name": "Thunder Unbounded",
-          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon18"
-        },
-        {
           "name": "Fire of Enlightenment",
           "description": "3-Pings performed within 8s after the character enters the battlefield deal 50% more Fire DMG.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon16"
+        },
+        {
+          "name": "Thunder Unbounded",
+          "description": "When the character pings a Signal Orb of the same color as their last ping, they will deal 60% more Lightning DMG for 8s. Triggering this effect again will renew its duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon18"
         },
         {
           "name": "Cold Frost",
@@ -5699,9 +6233,15 @@
           "description": "The character has 30% higher Dark DMG dealt for 12s after entering the battlefield. Each 3-Ping will increase the Dark DMG dealt by another 10%. The effect lasts 8s. Max 3 stacks.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon21"
+        },
+        {
+          "name": "Nightbound Engraving",
+          "description": "Character gains a 60% Dark DMG Bonus for 12s after entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixannengup",
+          "background": "image/uiarena/uiarenabufficon21"
         }
       ],
-      "latest_activity": 451
+      "latest_activity": 469
     },
     {
       "id": 6,
@@ -5781,16 +6321,16 @@
           "background": "image/uiarena/uiarenabufficon20"
         },
         {
-          "name": "Nightflyer's Tap",
-          "description": "After pinging a Signal Orb, the character's CRIT DMG increases by 80% for 6s.",
-          "icon": "image/iconaffix/iconaffixwuliup",
-          "background": "image/uiarena/uiarenabufficon25"
-        },
-        {
           "name": "Primary Stack",
           "description": "Nihil DMG increases by 60% for 8s after the character casting Signature. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixnihilityup",
           "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Nightflyer's Tap",
+          "description": "After pinging a Signal Orb, the character's CRIT DMG increases by 80% for 6s.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon25"
         },
         {
           "name": "Shattering Soprano",
@@ -5827,7 +6367,7 @@
           "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
         }
       ],
-      "total_appearances": 30,
+      "total_appearances": 31,
       "appearances": [
         250,
         262,
@@ -5858,7 +6398,8 @@
         425,
         434,
         445,
-        464
+        464,
+        467
       ],
       "weathers": [
         {
@@ -5866,6 +6407,12 @@
           "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon06"
+        },
+        {
+          "name": "Frost Lag Calculation",
+          "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration.",
+          "icon": "image/iconaffix/iconaffixbingshuangup",
+          "background": "image/uiarena/uiarenabufficon03"
         },
         {
           "name": "Astral Atlas",
@@ -5878,12 +6425,6 @@
           "description": "After healing, Dark DMG of Signature Moves is increased by 30% for both the healer and the healed unit.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon13"
-        },
-        {
-          "name": "Frost Lag Calculation",
-          "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration.",
-          "icon": "image/iconaffix/iconaffixbingshuangup",
-          "background": "image/uiarena/uiarenabufficon03"
         },
         {
           "name": "Extreme Strike",
@@ -5928,7 +6469,7 @@
           "background": "image/uiarena/uiarenabufficon23"
         }
       ],
-      "latest_activity": 464
+      "latest_activity": 467
     },
     {
       "id": 8,
@@ -6038,7 +6579,7 @@
           "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
         }
       ],
-      "total_appearances": 26,
+      "total_appearances": 28,
       "appearances": [
         248,
         258,
@@ -6065,7 +6606,9 @@
         430,
         451,
         454,
-        457
+        457,
+        466,
+        468
       ],
       "weathers": [
         {
@@ -6075,16 +6618,16 @@
           "background": "image/uiarena/uiarenabufficon07"
         },
         {
-          "name": "Azure Star",
-          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon02"
-        },
-        {
           "name": "Scarred Notion",
           "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix.",
           "icon": "image/iconaffix/iconaffixwuliup",
           "background": "image/uiarena/uiarenabufficon15"
+        },
+        {
+          "name": "Azure Star",
+          "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon02"
         },
         {
           "name": "Blazing Radiance",
@@ -6135,7 +6678,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 457
+      "latest_activity": 468
     },
     {
       "id": 10,
@@ -6151,7 +6694,7 @@
           "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
         }
       ],
-      "total_appearances": 23,
+      "total_appearances": 24,
       "appearances": [
         256,
         271,
@@ -6175,7 +6718,8 @@
         428,
         435,
         444,
-        461
+        461,
+        472
       ],
       "weathers": [
         {
@@ -6245,7 +6789,7 @@
           "background": "image/uiarena/uiarenabufficon21"
         }
       ],
-      "latest_activity": 461
+      "latest_activity": 472
     },
     {
       "id": 11,
@@ -6356,7 +6900,7 @@
           "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
         }
       ],
-      "total_appearances": 21,
+      "total_appearances": 22,
       "appearances": [
         257,
         268,
@@ -6378,7 +6922,8 @@
         436,
         448,
         455,
-        461
+        461,
+        470
       ],
       "weathers": [
         {
@@ -6442,7 +6987,7 @@
           "background": "image/uiarena/uiarenabufficon23"
         }
       ],
-      "latest_activity": 461
+      "latest_activity": 470
     },
     {
       "id": 13,
@@ -6458,7 +7003,7 @@
           "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
         }
       ],
-      "total_appearances": 24,
+      "total_appearances": 25,
       "appearances": [
         251,
         259,
@@ -6483,7 +7028,8 @@
         435,
         442,
         457,
-        465
+        465,
+        467
       ],
       "weathers": [
         {
@@ -6547,7 +7093,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 465
+      "latest_activity": 467
     },
     {
       "id": 14,
@@ -6563,7 +7109,7 @@
           "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
         }
       ],
-      "total_appearances": 24,
+      "total_appearances": 25,
       "appearances": [
         253,
         263,
@@ -6588,7 +7134,8 @@
         419,
         426,
         443,
-        450
+        450,
+        471
       ],
       "weathers": [
         {
@@ -6644,9 +7191,15 @@
           "description": "Lightning DMG increases by 30% for 8s after the character casts Signature. Each ping made increases Lightning DMG by 10% for 8s. Max 3 stacks.",
           "icon": "image/iconaffix/iconaffixleidianup",
           "background": "image/uiarena/uiarenabufficon19"
+        },
+        {
+          "name": "Thunderous Dawn",
+          "description": "Character gains a 30% Lightning DMG Bonus for 12s after entering the battlefield. Each 3-Ping additionally increases Lightning DMG by 10% for 8s, stacking up to 3 times.",
+          "icon": "image/iconaffix/iconaffixdianshuup",
+          "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 450
+      "latest_activity": 471
     },
     {
       "id": 15,
@@ -6764,7 +7317,7 @@
           "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
         }
       ],
-      "total_appearances": 14,
+      "total_appearances": 15,
       "appearances": [
         249,
         257,
@@ -6779,7 +7332,8 @@
         361,
         371,
         427,
-        431
+        431,
+        471
       ],
       "weathers": [
         {
@@ -6835,9 +7389,15 @@
           "description": "Each time the character casts a Signal Orb Skill, CRIT DMG increases by 20% for 8s. Can be stacked up to 4 times.",
           "icon": "image/iconaffix/iconaffixwuliup",
           "background": "image/uiarena/uiarenabufficon25"
+        },
+        {
+          "name": "Rending Edge",
+          "description": "The character deals 80% more CRIT DMG for 15s after being switched in. Duration resets every time it is triggered.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 431
+      "latest_activity": 471
     },
     {
       "id": 22,
@@ -6887,16 +7447,16 @@
           "background": "image/uiarena/uiarenabufficon16"
         },
         {
-          "name": "Cold Frost",
-          "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
-          "icon": "image/iconaffix/iconaffixbingshuangup",
-          "background": "image/uiarena/uiarenabufficon06"
-        },
-        {
           "name": "Astral Atlas",
           "description": "The character deals 15% more Ice DMG after a 3-Ping. Stacks up to 4 times. Lasts 8s. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixbingshuangup",
           "background": "image/uiarena/uiarenabufficon17"
+        },
+        {
+          "name": "Cold Frost",
+          "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s.",
+          "icon": "image/iconaffix/iconaffixbingshuangup",
+          "background": "image/uiarena/uiarenabufficon06"
         },
         {
           "name": "Valley Echos",
@@ -6917,16 +7477,16 @@
           "background": "image/uiarena/uiarenabufficon22"
         },
         {
-          "name": "Electro Rage",
-          "description": "Character gains an 80% Lightning DMG bonus for 8s every upon entering the battlefield.",
-          "icon": "image/iconaffix/iconaffixleidianup",
-          "background": "image/uiarena/uiarenabufficon19"
-        },
-        {
           "name": "Blazing Radiance",
           "description": "Basic Attack DMG increases by 15% for 8s upon a 3-Ping, stacking up to 4 times.",
           "icon": "image/iconaffix/iconaffixannengup",
           "background": "image/uiarena/uiarenabufficon14"
+        },
+        {
+          "name": "Electro Rage",
+          "description": "Character gains an 80% Lightning DMG bonus for 8s every upon entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixleidianup",
+          "background": "image/uiarena/uiarenabufficon19"
         },
         {
           "name": "Abrupt Blizzard",
@@ -6957,7 +7517,7 @@
           "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
         }
       ],
-      "total_appearances": 18,
+      "total_appearances": 19,
       "appearances": [
         253,
         261,
@@ -6976,7 +7536,8 @@
         415,
         444,
         446,
-        462
+        462,
+        470
       ],
       "weathers": [
         {
@@ -7046,7 +7607,7 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 462
+      "latest_activity": 470
     },
     {
       "id": 24,
@@ -7260,7 +7821,7 @@
           "description": "Nihil DMG increases."
         }
       ],
-      "total_appearances": 9,
+      "total_appearances": 12,
       "appearances": [
         368,
         381,
@@ -7270,7 +7831,10 @@
         426,
         429,
         434,
-        456
+        456,
+        469,
+        472,
+        473
       ],
       "weathers": [
         {
@@ -7292,7 +7856,7 @@
           "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 456
+      "latest_activity": 473
     },
     {
       "id": 27,
@@ -7365,10 +7929,11 @@
           "description": "Nihil DMG increases."
         }
       ],
-      "total_appearances": 2,
+      "total_appearances": 3,
       "appearances": [
         405,
-        415
+        415,
+        466
       ],
       "weathers": [
         {
@@ -7376,9 +7941,15 @@
           "description": "Character gains a 60% Nihil DMG Bonus for 18s after entering the battlefield.",
           "icon": "image/iconaffix/iconaffixnihilityup",
           "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Primary Stack",
+          "description": "Nihil DMG increases by 60% for 8s after the character casting Signature. Duration resets every time the effect is triggered.",
+          "icon": "image/iconaffix/iconaffixnihilityup",
+          "background": "image/uiarena/uiarenabufficon24"
         }
       ],
-      "latest_activity": 415
+      "latest_activity": 466
     },
     {
       "id": 29,
@@ -7865,11 +8436,12 @@
           "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
         }
       ],
-      "total_appearances": 3,
+      "total_appearances": 4,
       "appearances": [
         385,
         395,
-        398
+        398,
+        466
       ],
       "weathers": [
         {
@@ -7885,7 +8457,7 @@
           "background": "image/uiarena/uiarenabufficon25"
         }
       ],
-      "latest_activity": 398
+      "latest_activity": 466
     },
     {
       "id": 41,
@@ -8196,6 +8768,56 @@
       "latest_activity": 394
     },
     {
+      "id": 48,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Every 3 waves, enemies gain Equilibrium Field.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
+    {
+      "id": 49,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Ice DMG greatly increases, Glaciation DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4002,
+          "name": "Crimson Frostland",
+          "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
+    },
+    {
       "id": 50,
       "name": "Entropic Distortion",
       "description": "Joint Operation: Refresh multiple Normal and Elite enemies",
@@ -8273,6 +8895,31 @@
         }
       ],
       "latest_activity": 409
+    },
+    {
+      "id": 52,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Fire DMG greatly increases, Ignition DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4003,
+          "name": "Loop of Fire",
+          "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
     },
     {
       "id": 54,
@@ -8366,6 +9013,56 @@
       "latest_activity": 422
     },
     {
+      "id": 56,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Fire DMG greatly increases, Ignition DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4003,
+          "name": "Loop of Fire",
+          "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
+    {
+      "id": 57,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Every 3 waves, enemies gain Equilibrium Field.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        },
+        {
+          "id": 4143,
+          "name": "Gelid Tower",
+          "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
+    },
+    {
       "id": 58,
       "name": "Entropic Distortion",
       "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
@@ -8410,6 +9107,70 @@
         }
       ],
       "latest_activity": 458
+    },
+    {
+      "id": 60,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        },
+        {
+          "id": 4143,
+          "name": "Gelid Tower",
+          "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "cn",
+      "latest_activity": null
+    },
+    {
+      "id": 61,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Fire DMG slightly increases, Ignition DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4161,
+          "name": "Molten Chasm",
+          "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        473
+      ],
+      "weathers": [
+        {
+          "name": "Flame Resurged",
+          "description": "Characters carrying Ignition Effect deal 30% more Fire DMG and 40% more Ignition DMG.",
+          "icon": "image/iconaffix/iconaffixfenshaoup",
+          "background": "image/uiarena/uiarenabufficon12"
+        },
+        {
+          "name": "Blade Will",
+          "description": "The character deals 5% more Physical DMG for each Signal Orb pinged, stacking up to 8 times and lasting for 8s. Duration resets every time the effect is triggered. The character Ultima deals 40% more damage through Ultima Slash.",
+          "icon": "image/iconaffix/iconaffixzhanjiup",
+          "background": "image/uiarena/uiarenabufficon25"
+        }
+      ],
+      "latest_activity": 473
     },
     {
       "id": 62,
@@ -8712,6 +9473,31 @@
       "latest_activity": 408
     },
     {
+      "id": 70,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Fire DMG greatly increases, Ignition DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4003,
+          "name": "Loop of Fire",
+          "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
+    {
       "id": 71,
       "name": "Entropic Distortion",
       "description": "Joint Operation: Refresh multiple Normal and Elite enemies",
@@ -8829,6 +9615,31 @@
       "latest_activity": 415
     },
     {
+      "id": 74,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Dark DMG greatly increases, Darkflow DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4005,
+          "name": "Shadow Forest",
+          "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
+    },
+    {
       "id": 75,
       "name": "Entropic Distortion",
       "description": "Desperate Fight: Refresh only 1 enemy per wave",
@@ -8894,8 +9705,8 @@
       ],
       "weathers": [
         {
-          "name": "Thunderclap",
-          "description": "The character deals 20% more Fire DMG for 8s every after a 3-Ping. This effect can stack up to 3 times. Duration resets every time the effect is triggered.",
+          "name": "Scorching Valor",
+          "description": "The character deals 10% more Fire DMG for each Signal Orb pinged, stacking up to 6 times and lasting for 8s. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon12"
         },
@@ -8906,8 +9717,8 @@
           "background": "image/uiarena/uiarenabufficon12"
         },
         {
-          "name": "Scorching Valor",
-          "description": "The character deals 10% more Fire DMG for each Signal Orb pinged, stacking up to 6 times and lasting for 8s. Duration resets every time the effect is triggered.",
+          "name": "Thunderclap",
+          "description": "The character deals 20% more Fire DMG for 8s every after a 3-Ping. This effect can stack up to 3 times. Duration resets every time the effect is triggered.",
           "icon": "image/iconaffix/iconaffixhuoyanup",
           "background": "image/uiarena/uiarenabufficon12"
         }
@@ -8933,9 +9744,10 @@
           "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
         }
       ],
-      "total_appearances": 1,
+      "total_appearances": 2,
       "appearances": [
-        453
+        453,
+        469
       ],
       "weathers": [
         {
@@ -8951,7 +9763,32 @@
           "background": "image/uiarena/uiarenabufficon12"
         }
       ],
-      "latest_activity": 453
+      "latest_activity": 469
+    },
+    {
+      "id": 79,
+      "name": "Entropic Distortion",
+      "description": "Joint Operation: Refresh multiple Normal and Elite enemies",
+      "buffDescription": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4004,
+          "name": "Laser Alloy",
+          "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 0,
+      "appearances": [],
+      "weathers": [],
+      "composed_from": "jp",
+      "latest_activity": null
     },
     {
       "id": 81,
@@ -9520,6 +10357,45 @@
       "latest_activity": 463
     },
     {
+      "id": 110,
+      "name": "Entropic Distortion",
+      "description": "Duo Challenge: Refresh 2 Elite enemies per wave",
+      "buffDescription": "Physical DMG greatly increases, Ultima Slash DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4001,
+          "name": "Machine Factory",
+          "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
+        },
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        472
+      ],
+      "weathers": [
+        {
+          "name": "Rending Edge",
+          "description": "The character deals 80% more CRIT DMG for 15s after being switched in. Duration resets every time it is triggered.",
+          "icon": "image/iconaffix/iconaffixwuliup",
+          "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Hyper Charge",
+          "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam.",
+          "icon": "image/iconaffix/iconaffixdianshuup",
+          "background": "image/uiarena/uiarenabufficon12"
+        }
+      ],
+      "latest_activity": 472
+    },
+    {
       "id": 114,
       "name": "Entropic Distortion",
       "description": "Desperate Fight: Refresh only 1 enemy per wave",
@@ -9806,6 +10682,45 @@
       "latest_activity": 444
     },
     {
+      "id": 138,
+      "name": "Entropic Distortion",
+      "description": "Joint Operation: Refresh multiple Normal and Elite enemies",
+      "buffDescription": "Every 3 waves, enemies gain Equilibrium Field.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        },
+        {
+          "id": 4175,
+          "name": "Shadowed Rift",
+          "description": "Dark DMG slightly increases, Darkflow DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        470
+      ],
+      "weathers": [
+        {
+          "name": "Raven's Dirge",
+          "description": "Character deals 30% more Nihil DMG for 12s after entering the battlefield. After casting Signature Move, Nihil DMG increases by 30% for 12s.",
+          "icon": "image/iconaffix/iconaffixnihilityup",
+          "background": "image/uiarena/uiarenabufficon24"
+        },
+        {
+          "name": "Twilight Chasm",
+          "description": "The character deals 30% more Dark DMG and 40% more Darkflow DMG.",
+          "icon": "image/iconaffix/iconaffixanyanup",
+          "background": "image/uiarena/uiarenabufficon21"
+        }
+      ],
+      "latest_activity": 470
+    },
+    {
       "id": 142,
       "name": "Entropic Distortion",
       "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
@@ -9843,6 +10758,45 @@
         }
       ],
       "latest_activity": 433
+    },
+    {
+      "id": 151,
+      "name": "Entropic Distortion",
+      "description": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+      "buffDescription": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4114,
+          "name": "Vortex Barrier",
+          "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+        },
+        {
+          "id": 4115,
+          "name": "Shattered Peak",
+          "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        467
+      ],
+      "weathers": [
+        {
+          "name": "Hyper Charge",
+          "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam.",
+          "icon": "image/iconaffix/iconaffixdianshuup",
+          "background": "image/uiarena/uiarenabufficon12"
+        },
+        {
+          "name": "Blade Will",
+          "description": "The character deals 5% more Physical DMG for each Signal Orb pinged, stacking up to 8 times and lasting for 8s. Duration resets every time the effect is triggered. The character Ultima deals 40% more damage through Ultima Slash.",
+          "icon": "image/iconaffix/iconaffixzhanjiup",
+          "background": "image/uiarena/uiarenabufficon25"
+        }
+      ],
+      "latest_activity": 467
     },
     {
       "id": 161,
@@ -9921,6 +10875,45 @@
         }
       ],
       "latest_activity": 443
+    },
+    {
+      "id": 182,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Fire DMG slightly increases, Ignition DMG greatly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4161,
+          "name": "Molten Chasm",
+          "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
+        },
+        {
+          "id": 4143,
+          "name": "Gelid Tower",
+          "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        468
+      ],
+      "weathers": [
+        {
+          "name": "Flame Resurged",
+          "description": "Characters carrying Ignition Effect deal 30% more Fire DMG and 40% more Ignition DMG.",
+          "icon": "image/iconaffix/iconaffixfenshaoup",
+          "background": "image/uiarena/uiarenabufficon12"
+        },
+        {
+          "name": "Harrowing Freeze",
+          "description": "Character gains a 60% Glaciation DMG Bonus for 12s after entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixfubingup",
+          "background": "image/uiarena/uiarenabufficon24"
+        }
+      ],
+      "latest_activity": 468
     },
     {
       "id": 189,
@@ -10155,6 +11148,45 @@
         }
       ],
       "latest_activity": 438
+    },
+    {
+      "id": 236,
+      "name": "Entropic Distortion",
+      "description": "Desperate Fight: Refresh only 1 enemy per wave",
+      "buffDescription": "Dark DMG greatly increases, Darkflow DMG slightly increases.",
+      "element": "physical",
+      "icon": "image/uiarena/uiarenagqxqtab001",
+      "buffs": [
+        {
+          "id": 4005,
+          "name": "Shadow Forest",
+          "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
+        },
+        {
+          "id": 4088,
+          "name": "Diffraction Void",
+          "description": "Every 3 waves, enemies gain Equilibrium Field."
+        }
+      ],
+      "total_appearances": 1,
+      "appearances": [
+        471
+      ],
+      "weathers": [
+        {
+          "name": "Nightbound Engraving",
+          "description": "Character gains a 60% Dark DMG Bonus for 12s after entering the battlefield.",
+          "icon": "image/iconaffix/iconaffixannengup",
+          "background": "image/uiarena/uiarenabufficon21"
+        },
+        {
+          "name": "Raven's Dirge",
+          "description": "Character deals 30% more Nihil DMG for 12s after entering the battlefield. After casting Signature Move, Nihil DMG increases by 30% for 12s.",
+          "icon": "image/iconaffix/iconaffixnihilityup",
+          "background": "image/uiarena/uiarenabufficon24"
+        }
+      ],
+      "latest_activity": 471
     }
   ]
 }

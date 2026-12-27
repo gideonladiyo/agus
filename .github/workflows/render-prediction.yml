@@ -1,0 +1,40 @@
+name: Render Warzone and PPC prediction
+
+# Dipicu Cloudflare Worker tiap Senin 04.00 WIB, lewat /wztest, atau manual.
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: Kirim ke channel yang diset di WZ_PREDICT_CHANNEL_ID
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-prediction-${{ inputs.send }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python render_assets.py prediction ${{ inputs.send && '--send' || '' }}
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          HUAXU_BASE_URL: ${{ secrets.HUAXU_BASE_URL }}
+          HUAXU_API_KEY: ${{ secrets.HUAXU_API_KEY }}
+          WZ_APPS_SCRIPT_URL: ${{ secrets.WZ_APPS_SCRIPT_URL }}
+          WZ_PREDICT_CHANNEL_ID: ${{ secrets.WZ_PREDICT_CHANNEL_ID }}
+      # Gambar tetap disimpan untuk /predwz walau ada channel yang gagal dikirimi.
+      - if: ${{ !cancelled() && hashFiles('outputs/prediction/manifest.json') != '' }}
+        run: bash .github/publish-assets.sh prediction
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

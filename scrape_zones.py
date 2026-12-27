@@ -3,7 +3,10 @@ Script untuk melakukan scraping data Warzone Zones dari Huaxu API (https://api.h
 dan melakukan agregasi data unik berdasarkan Zone ID.
 
 Penggunaan:
-    python scrape_zones.py --server ap --start 1 --end 465 --workers 10
+    python scrape_zones.py
+
+Rentang activity mengikuti data terbaru di server. Zona yang belum pernah muncul di
+server utama disusun dari server lain (lihat fill_missing_zones).
 """
 
 import argparse
@@ -54,6 +57,60 @@ def fetch_warzone_activity(server: str, activity: int, timeout: int = 10):
     return activity, None, "unknown"
 
 
+def fetch_with_retry(server: str, activity: int, attempts: int = 4):
+    for attempt in range(1, attempts + 1):
+        result = fetch_warzone_activity(server, activity, timeout=20)
+        if result[2] in (200, 404) or attempt == attempts:
+            return result
+        time.sleep(1.5 * attempt)
+
+
+def fill_missing_zones(unique_zones: dict, servers: list[str], max_workers: int) -> list:
+    """
+    Susun zona yang belum pernah muncul di server utama dari teks resmi zona lain:
+    buff dicocokkan lewat ID, nama dan deskripsi lewat zona yang ada di kedua server.
+    """
+    buffs = {b["id"]: b for z in unique_zones.values() for b in z["buffs"]}
+    known_ids = set(unique_zones)
+    skipped = []
+    for server in servers:
+        first, last = get_server_activity_range(server)
+        if first is None:
+            print(f"[WARN] Rentang activity {server} tidak bisa diambil, dilewati.")
+            continue
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            results = executor.map(
+                lambda act: fetch_with_retry(server, act), range(first, last + 1)
+            )
+            raw_zones = {z["id"]: z for _, zones, _ in results for z in zones or []}
+
+        names, descriptions = {}, {}
+        for zid in known_ids & set(raw_zones):
+            names[raw_zones[zid]["name"]] = unique_zones[zid]["name"]
+            descriptions[raw_zones[zid]["description"]] = unique_zones[zid]["description"]
+
+        for zid in sorted(set(raw_zones) - set(unique_zones)):
+            raw = raw_zones[zid]
+            try:
+                zone_buffs = [buffs[b["id"]] for b in raw["buffs"]]
+                unique_zones[zid] = {
+                    "id": zid,
+                    "name": names[raw["name"]],
+                    "description": descriptions[raw["description"]],
+                    "buffDescription": zone_buffs[0]["description"],
+                    "element": raw.get("element"),
+                    "icon": raw.get("icon"),
+                    "buffs": zone_buffs,
+                    "total_appearances": 0,
+                    "appearances": [],
+                    "weathers": {},
+                    "composed_from": server,
+                }
+            except (KeyError, IndexError):
+                skipped.append((server, zid, raw["name"], raw["description"]))
+    return [item for item in skipped if item[1] not in unique_zones]
+
+
 def get_server_activity_range(server: str):
     """Cek min dan max activity yang tersedia pada server tertentu."""
     url = f"https://api.huaxu.app/servers/{server}/warzone/current"
@@ -73,10 +130,20 @@ def get_server_activity_range(server: str):
 def scrape_and_aggregate_zones(
     server: str = "ap",
     start_act: int = 1,
-    end_act: int = 465,
+    end_act: int | None = None,
     max_workers: int = 10,
     output_path: str = "data/pgr_warzone_zones.json",
+    fill_servers: tuple[str, ...] = ("jp", "cn"),
 ):
+    # Cek metadata server untuk info rentang activity resmi
+    db_min, db_max = get_server_activity_range(server)
+    if end_act is None:
+        if db_max is None:
+            raise RuntimeError(f"Rentang activity {server} tidak bisa diambil dari API.")
+        end_act = db_max
+    if db_min is not None:
+        start_act = max(start_act, db_min)
+
     print("=" * 65)
     print(f" Memulai Scraping Warzone Zones dari Huaxu API")
     print(f" Server        : {server.upper()}")
@@ -84,16 +151,13 @@ def scrape_and_aggregate_zones(
     print(f" Concurrency   : {max_workers} threads")
     print("=" * 65)
 
-    # Cek metadata server untuk info rentang activity resmi
-    db_min, db_max = get_server_activity_range(server)
     if db_min is not None and db_max is not None:
         print(f"[*] Info Server: Data {server.upper()} tersedia dari Activity {db_min} s.d. {db_max}")
-        if start_act < db_min:
-            print(f"    (Catatan: Activity {start_act} - {db_min - 1} akan mengembalikan 404 karena data belum mulai dicatat)")
 
     unique_zones = {}
     completed_count = 0
     not_found_count = 0
+    failed_acts = []
     total_acts = end_act - start_act + 1
     start_time = time.time()
 
@@ -101,7 +165,7 @@ def scrape_and_aggregate_zones(
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         future_to_act = {
-            executor.submit(fetch_warzone_activity, server, act): act
+            executor.submit(fetch_with_retry, server, act): act
             for act in range(start_act, end_act + 1)
         }
 
@@ -120,6 +184,8 @@ def scrape_and_aggregate_zones(
 
             if zones is None:
                 not_found_count += 1
+                if status != 404:
+                    failed_acts.append(act)
                 continue
 
             for z in zones:
@@ -156,6 +222,15 @@ def scrape_and_aggregate_zones(
     print(f"    Total Activity Berhasil di-scrape : {total_acts - not_found_count}")
     print(f"    Total Activity Kosong / 404       : {not_found_count}")
     print(f"    Total Unique Zones Ditemukan      : {len(unique_zones)}")
+
+    if failed_acts:
+        raise RuntimeError(f"Activity gagal diambil, file lama tidak diubah: {sorted(failed_acts)}")
+
+    scraped_count = len(unique_zones)
+    skipped = fill_missing_zones(unique_zones, list(fill_servers), max_workers)
+    print(f"    Zona disusun dari server lain     : {len(unique_zones) - scraped_count}")
+    for item in skipped:
+        print(f"    [WARN] Belum bisa diterjemahkan   : {item}")
 
     # Format data untuk mempermudah pencarian dan pencocokan:
     # 1. 'by_id': Map key-value untuk lookup instan O(1) via ID
@@ -244,8 +319,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--end",
         type=int,
-        default=465,
-        help="Nomor activity akhir (default: 465)",
+        default=None,
+        help="Nomor activity akhir (default: yang terbaru di server)",
     )
     parser.add_argument(
         "--workers",

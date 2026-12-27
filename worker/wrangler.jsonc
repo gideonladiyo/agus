@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agus",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "rules": [{ "type": "Text", "globs": ["**/*.csv"], "fallthrough": true }],
+  "triggers": {
+    // Jam UTC. Harus sama dengan CRON_* di src/app.js.
+    "crons": [
+      "0 21 * * SUN", // Senin 04.00 WIB: prediksi
+      "0 18 * * *" // tiap hari 01.00 WIB: gambar /team
+    ]
+  },
+  "vars": {
+    "DISCORD_PUBLIC_KEY": "ISI_PUBLIC_KEY",
+    "GITHUB_REPO": "gideonladiyo/agus",
+    // Ubah ke "true" setelah bot lama dimatikan, supaya prediksi tidak terkirim dobel.
+    "SEND_PREDICTION": "false"
+  }
+}

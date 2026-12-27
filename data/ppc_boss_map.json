@@ -41,7 +41,8 @@
     "2039": "Chiko",
     "2040": "Overseer",
     "2041": "Melinoe",
-    "2044": "The Pseudo-Unwinged"
+    "2044": "The Pseudo-Unwinged",
+    "2045": "Margaret"
   },
   "by_monster_id": {
     "3002": "Roseblade",
@@ -84,7 +85,8 @@
     "3076": "Chiko",
     "3079": "Overseer",
     "3080": "Melinoe",
-    "3081": "The Pseudo-Unwinged"
+    "3081": "The Pseudo-Unwinged",
+    "3083": "Margaret"
   },
   "by_icon": {
     "image/uifubenbosssingle/bosssingletab10": "Musashi IX",
@@ -127,6 +129,7 @@
     "image/uifubenbosssingle/bosssingletab52": "Overseer",
     "image/uifubenbosssingle/bosssingletab53": "Melinoe",
     "image/uifubenbosssingle/bosssingletab54": "The Pseudo-Unwinged",
+    "image/uifubenbosssingle/bosssingletab55": "Margaret",
     "image/uifubenbosssingle/bosssingletab7": "Roseblade",
     "image/uifubenbosssingle/bosssingletab9": "Nozzle"
   }
