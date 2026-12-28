@@ -54,6 +54,9 @@ export const commands = [
   command("boss", "Show boss stats or list available bosses", [
     option(OPTION_TYPE.STRING, "name", "Boss slug, or `list` to show available bosses"),
   ]),
+  command("bossib", "Show Intensive Battle boss stats or list available bosses", [
+    option(OPTION_TYPE.STRING, "name", "Boss slug, or `list` to show available bosses"),
+  ]),
   command("team", "Show a Meta or F2P team list, or a team for an element and mode", [
     option(OPTION_TYPE.STRING, "target", "Team element, or meta/f2p for a full list"),
     option(OPTION_TYPE.STRING, "mode", "Team mode (required when target is an element)", {

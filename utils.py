@@ -112,6 +112,16 @@ def ppc_boss_stat_embed(data: dict) -> Embed:
     return embed
 
 
+def ib_boss_stat_embed(data: dict) -> Embed:
+    embed = Embed(title=f"⚔️ Boss **{data['name']}**", color=discord.Color.red())
+    embed.add_field(name="⏳ Start Time", value=f"{data['start_time']}s", inline=False)
+    embed.add_field(name="❤️ Base HP", value=data["base_hp"], inline=True)
+    embed.add_field(name="💪 Buffed HP", value=data["buffed_hp"], inline=True)
+    embed.set_image(url=data["img_url"])
+    embed.set_footer(text="Intensive Battle Boss Stats")
+    return embed
+
+
 def memory_embed(data: dict) -> Embed:
     name = data.get("name", "Unknown Memory")
     quality = data.get("quality")

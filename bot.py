@@ -21,6 +21,7 @@ from utils import (
     wz_embed,
     wz_predict_embed,
     error_message,
+    ib_boss_stat_embed,
     ppc_boss_stat_embed,
     memory_embed,
     add_chanel_id,
@@ -218,6 +219,11 @@ async def help(ctx):
     embed.add_field(
         name=f"{COMMAND_PREFIX}boss <name|list>",
         value="Show boss stats, or enter `list` to see the available boss names and slugs.",
+        inline=False,
+    )
+    embed.add_field(
+        name=f"{COMMAND_PREFIX}bossib <name|list>",
+        value="Show Intensive Battle boss stats, or enter `list` to see the available boss names and slugs.",
         inline=False,
     )
     embed.add_field(
@@ -613,6 +619,36 @@ async def boss(ctx, name):
                     await ctx.send(embed = embed)
                     return
         except:
+            await ctx.send(error_message())
+
+
+@bot.hybrid_command(description="Show Intensive Battle boss stats or list available bosses")
+@app_commands.guild_only()
+@app_commands.describe(name="Boss slug, or `list` to show available bosses")
+async def bossib(ctx, name):
+    if await server_permission(ctx):
+        await defer_response(ctx)
+        await send_log_simple(bot, f"[CMD] {ctx.author} executing: {command_invocation(ctx)}")
+        try:
+            if name.strip().lower() == "list":
+                boss_list = ppc_service.get_boss_list(ppc_service.ib_boss_stat_url)
+                embed = Embed(
+                    title="List Intensive Battle Bosses:",
+                    description="\n".join(
+                        f"- {boss_name} ({slug})"
+                        for boss_name, slug in zip(boss_list["names"], boss_list["slugs"])
+                    ),
+                    color=discord.Color.red(),
+                )
+                await ctx.send(embed=embed)
+                return
+            boss_data = ppc_service.get_ib_boss_stat(name)
+            if boss_data is None:
+                await ctx.send(f"Boss data not found, please use command {COMMAND_PREFIX}bossib list to see list of bosses")
+                return
+            await ctx.send(embed=ib_boss_stat_embed(boss_data))
+        except Exception as e:
+            print(f"Error in bossib: {e}")
             await ctx.send(error_message())
 
 

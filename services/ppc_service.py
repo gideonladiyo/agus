@@ -10,7 +10,11 @@ class PpcService:
     def __init__(self):
         self.ult_url = "https://docs.google.com/spreadsheets/d/1z_L4MEGv5q89OFkuN2RNI1gjajddD3_NG169_f0RNrA/gviz/tq?tqx=out:csv&sheet=ult"
         self.adv_url = "https://docs.google.com/spreadsheets/d/1z_L4MEGv5q89OFkuN2RNI1gjajddD3_NG169_f0RNrA/gviz/tq?tqx=out:csv&sheet=adv"
-        self.boss_stat_url = "https://docs.google.com/spreadsheets/d/1z_L4MEGv5q89OFkuN2RNI1gjajddD3_NG169_f0RNrA/gviz/tq?tqx=out:csv&sheet=ppc_boss"
+        # Pakai export, bukan gviz: gviz mengosongkan sel teks di kolom angka,
+        # misalnya HP "22,000,000 + 8,800,000".
+        sheet_csv = "https://docs.google.com/spreadsheets/d/1z_L4MEGv5q89OFkuN2RNI1gjajddD3_NG169_f0RNrA/export?format=csv&gid="
+        self.boss_stat_url = sheet_csv + "1378072876"
+        self.ib_boss_stat_url = sheet_csv + "215045662"
         self.boss_map_path = Path(baseConfig.ppcBossMapPath)
         self._boss_map = None
 
@@ -78,7 +82,7 @@ class PpcService:
 
     # ============ PPC BOSS STAT ============
     def read_data(self, url):
-        data = pd.read_csv(url)
+        data = pd.read_csv(url, dtype=str)
         return data
 
     def read_adv(self):
@@ -89,8 +93,8 @@ class PpcService:
         data = pd.read_csv("data/ult.csv")
         return data
 
-    def get_boss_stat(self, name):
-        data = self.read_data(self.boss_stat_url)
+    def _find_boss(self, url, name):
+        data = self.read_data(url)
         target = name.strip().lower()
         if "slug" not in data.columns:
             return None
@@ -100,7 +104,12 @@ class PpcService:
         if boss_data.empty:
             return None
 
-        row = boss_data.iloc[0]
+        return boss_data.iloc[0]
+
+    def get_boss_stat(self, name):
+        row = self._find_boss(self.boss_stat_url, name)
+        if row is None:
+            return None
         return {
             "name": row.get("boss"),
             "knight": row.get("knight"),
@@ -111,8 +120,20 @@ class PpcService:
             "img_url": row.get("img_url"),
         }
 
-    def get_boss_list(self):
-        data = self.read_data(self.boss_stat_url)
+    def get_ib_boss_stat(self, name):
+        row = self._find_boss(self.ib_boss_stat_url, name)
+        if row is None:
+            return None
+        return {
+            "name": row.get("boss"),
+            "base_hp": row.get("base_hp"),
+            "buffed_hp": row.get("buffed_hp"),
+            "start_time": row.get("start_time"),
+            "img_url": row.get("img_url"),
+        }
+
+    def get_boss_list(self, url=None):
+        data = self.read_data(url or self.boss_stat_url)
         names = data["boss"].tolist()
         slugs = data["slug"].tolist()
         return {

@@ -131,12 +131,29 @@ test("csv: kutip, koma, dan baris baru di dalam field", () => {
 test("boss", async () => {
   const sheet =
     '"boss","slug","knight","chaos","hell","start_time","weakness","img_url"\n' +
-    '"Luna","luna","1.000","2.000","","5.19","Final ice, damage","https://img/x.webp"\n';
-  routes["docs.google.com"] = () => new Response(sheet);
+    '"Luna","luna","1.000","2,000 + 800","","5.19","Final ice, damage","https://img/x.webp"\n';
+  routes["export?format=csv&gid=1378072876"] = () => new Response(sheet);
   await post(interaction("boss", { name: " LUNA " }));
   const [embed] = edited().embeds;
   assert.equal(embed.title, "⚔️ Boss **Luna**");
-  assert.deepEqual(embed.fields.map((f) => f.value), ["Final ice, damage", "5.19s", "1.000", "2.000", "-"]);
+  assert.deepEqual(embed.fields.map((f) => f.value), ["Final ice, damage", "5.19s", "1.000", "2,000 + 800", "-"]);
+});
+
+test("bossib", async () => {
+  const sheet =
+    "boss,slug,base_hp,buffed_hp,start_time,img_url\n" +
+    'Moon Eater,mooneater,"80,000,000","120,000,000",3.30,https://img/x.webp\n';
+  routes["export?format=csv&gid=215045662"] = () => new Response(sheet);
+  await post(interaction("bossib", { name: "MoonEater" }));
+  const [embed] = edited().embeds;
+  assert.equal(embed.title, "⚔️ Boss **Moon Eater**");
+  assert.deepEqual(embed.fields.map((f) => f.value), ["3.30s", "80,000,000", "120,000,000"]);
+  calls = [];
+  await post(interaction("bossib", { name: "list" }));
+  assert.equal(edited().embeds[0].description, "- Moon Eater (mooneater)");
+  calls = [];
+  await post(interaction("bossib", { name: "luna" }));
+  assert.match(edited().content, /\/bossib list/);
 });
 
 test("boss: sheet gagal dibuka tetap dibalas", async () => {

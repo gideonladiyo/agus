@@ -4,8 +4,11 @@ import { intensiveBattleScore } from "./scores.js";
 
 const RED = 0xe74c3c;
 const BLUE = 0x3498db;
-const BOSS_SHEET =
-  "https://docs.google.com/spreadsheets/d/1z_L4MEGv5q89OFkuN2RNI1gjajddD3_NG169_f0RNrA/gviz/tq?tqx=out:csv&sheet=ppc_boss";
+// Pakai export, bukan gviz: gviz mengosongkan sel teks di kolom angka, misalnya HP "22,000,000 + 8,800,000".
+const SHEET_CSV =
+  "https://docs.google.com/spreadsheets/d/1z_L4MEGv5q89OFkuN2RNI1gjajddD3_NG169_f0RNrA/export?format=csv&gid=";
+const PPC_BOSS_GID = "1378072876";
+const IB_BOSS_GID = "215045662";
 const BOSS_LIST_IMAGE =
   "https://assets.huaxu.app/browse/glb/image/uifubenchallengemapboss/bosssingleimghard.png";
 
@@ -25,6 +28,7 @@ const HELP_FIELDS = [
   ["/ib <timer> <buff>", "Calculate the Intensive Battle score using a timer and buff."],
   ["/comparetotal <runs> vs <runs>", "Compare the total scores of two or more PPC runs. Enter each run as Knight, Chaos, and Hell times."],
   ["/boss <name|list>", "Show boss stats, or enter `list` to see the available boss names and slugs."],
+  ["/bossib <name|list>", "Show Intensive Battle boss stats, or enter `list` to see the available boss names and slugs."],
   ["/team <element> <mode> or /team <meta|f2p>", "Show a team image by element and mode, or a full list."],
   ["/predwz", "Show the latest Warzone & PPC prediction."],
 ];
@@ -107,40 +111,64 @@ function ib({ timer, buff }) {
   });
 }
 
-async function boss({ name }) {
-  const response = await fetch(BOSS_SHEET);
+const field = (label, value, inline = false) => ({ name: label, value: value || "-", inline });
+
+const bossStats = ({ gid, command, listTitle, listImage, fields, footer }) => async ({ name }) => {
+  const response = await fetch(SHEET_CSV + gid);
   if (!response.ok) throw new Error(`Boss sheet: Google ${response.status}`);
   const bosses = parseCsv(await response.text());
 
   const slug = name.trim().toLowerCase();
   if (slug === "list") {
     return embed({
-      title: "List PPC Bosses:",
+      title: listTitle,
       description: bosses.map((row) => `- ${row.boss} (${row.slug})`).join("\n"),
       color: RED,
-      image: { url: BOSS_LIST_IMAGE },
+      ...(listImage && { image: { url: listImage } }),
     });
   }
 
   const data = bosses.find((row) => row.slug.trim().toLowerCase() === slug);
   if (!data) {
-    return text("Boss data not found, please use command /boss list to see list of bosses");
+    return text(`Boss data not found, please use command /${command} list to see list of bosses`);
   }
-  const field = (label, value, inline = false) => ({ name: label, value: value || "-", inline });
   return embed({
     title: `⚔️ Boss **${data.boss}**`,
     color: RED,
-    fields: [
-      field("🔥 Weakness", data.weakness),
-      field("⏳ Start Time", data.start_time && `${data.start_time}s`),
-      field("🛡️ Knight", data.knight, true),
-      field("💀 Chaos", data.chaos, true),
-      field("🔥 Hell", data.hell, true),
-    ],
+    fields: fields(data),
     ...(data.img_url && { image: { url: data.img_url } }),
-    footer: { text: "PPC Boss Stats" },
+    footer: { text: footer },
   });
-}
+};
+
+const startTime = (data) => field("⏳ Start Time", data.start_time && `${data.start_time}s`);
+
+const boss = bossStats({
+  gid: PPC_BOSS_GID,
+  command: "boss",
+  listTitle: "List PPC Bosses:",
+  listImage: BOSS_LIST_IMAGE,
+  fields: (data) => [
+    field("🔥 Weakness", data.weakness),
+    startTime(data),
+    field("🛡️ Knight", data.knight, true),
+    field("💀 Chaos", data.chaos, true),
+    field("🔥 Hell", data.hell, true),
+  ],
+  footer: "PPC Boss Stats",
+});
+
+const bossib = bossStats({
+  gid: IB_BOSS_GID,
+  command: "bossib",
+  listTitle: "List Intensive Battle Bosses:",
+  fields: (data) => [
+    startTime(data),
+    field("❤️ Base HP", data.base_hp, true),
+    field("💪 Buffed HP", data.buffed_hp, true),
+  ],
+  footer: "Intensive Battle Boss Stats",
+});
 
 async function team({ target, mode }, { env }) {
   const element = target.trim().toLowerCase();
@@ -187,6 +215,7 @@ export const handlers = {
   comparetotal: { run: comparetotal },
   ib: { run: ib },
   boss: { run: boss, slow: true },
+  bossib: { run: bossib, slow: true },
   team: { run: team, slow: true },
   predwz: { run: predwz, slow: true },
   wztest: { run: wztest, slow: true },
