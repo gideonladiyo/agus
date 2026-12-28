@@ -51,6 +51,69 @@
     "厄災反復": "Duo",
     "檻獣の暴": "Boss",
     "合軍集衆": "Mob",
-    "衆闘の勢": "Mob"
+    "衆闘の勢": "Mob",
+    "turbulent water": "Boss"
+  },
+  "buff_text_by_id": {
+    "4001": {
+      "name": "Machine Factory",
+      "description": "Physical DMG greatly increases, Ultima Slash DMG slightly increases."
+    },
+    "4002": {
+      "name": "Crimson Frostland",
+      "description": "Ice DMG greatly increases, Glaciation DMG slightly increases."
+    },
+    "4003": {
+      "name": "Cycle of Fire",
+      "description": "Fire DMG greatly increases, Ignition DMG slightly increases."
+    },
+    "4004": {
+      "name": "Laser Alloy",
+      "description": "Lightning DMG greatly increases, Plasma Beam and Raydiance DMG slightly increases."
+    },
+    "4005": {
+      "name": "Shadow Forest",
+      "description": "Dark DMG greatly increases, Darkflow DMG slightly increases."
+    },
+    "4088": {
+      "name": "Diffraction Void",
+      "description": "Every 3 waves, enemies gain Equilibrium Field."
+    },
+    "4114": {
+      "name": "Vortex Barrier",
+      "description": "Lightning and Raydiance Effect DMG slightly increase, Plasma Beam DMG greatly increases."
+    },
+    "4115": {
+      "name": "Shattered Peak",
+      "description": "Physical DMG slightly increases, Ultima Slash DMG greatly increases."
+    },
+    "4132": {
+      "name": "Nihil Floating Platform",
+      "description": "Nihil DMG increases."
+    },
+    "4143": {
+      "name": "Gelid Tower",
+      "description": "Ice DMG slightly increases, Glaciation DMG greatly increases."
+    },
+    "4161": {
+      "name": "Molten Chasm",
+      "description": "Fire DMG slightly increases, Ignition DMG greatly increases."
+    },
+    "4175": {
+      "name": "Shadowed Rift",
+      "description": "Dark DMG slightly increases, Darkflow DMG greatly increases."
+    }
+  },
+  "description_by_prefix": {
+    "厄災反復": "Duo Challenge: Refresh 2 Elite enemies per wave",
+    "祸不单行": "Duo Challenge: Refresh 2 Elite enemies per wave",
+    "檻獣の暴": "Desperate Fight: Refresh only 1 enemy per wave",
+    "困兽犹斗": "Desperate Fight: Refresh only 1 enemy per wave",
+    "合軍集衆": "Joint Operation: Refresh multiple Normal and Elite enemies",
+    "合军聚众": "Joint Operation: Refresh multiple Normal and Elite enemies",
+    "衆闘の勢": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+    "斗众之势": "Number Advantage: 3 or 6 normal enemies spawn in every wave.",
+    "激流の疾": "Turbulent Water: Refresh 1 Elite enemy per wave",
+    "激水之疾": "Turbulent Water: Refresh 1 Elite enemy per wave"
   }
 }

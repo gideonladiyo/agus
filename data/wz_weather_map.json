@@ -25,7 +25,10 @@
   },
   "凝冰彻寒": {
     "name": "Harrowing Freeze",
-    "description": "Character deals 60% more Glaciation DMG for 8s every after a 3-Ping. Duration resets every time it is triggered."
+    "description": "Character deals 60% more Glaciation DMG for 8s every after a 3-Ping. Duration resets every time it is triggered.",
+    "variants": {
+      "角色出场后的12秒内覆冰伤害提升60%。": "Character gains a 60% Glaciation DMG Bonus for 12s after entering the battlefield."
+    }
   },
   "原初空栈": {
     "name": "Primary Stack",
@@ -105,7 +108,10 @@
   },
   "超离电荷": {
     "name": "Hyper Charge",
-    "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam."
+    "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam.",
+    "variants": {
+      "角色雷属性伤害提升30%，电束伤害提升40%。": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG."
+    }
   },
   "踏乱破岚": {
     "name": "Ruinous Trample",
@@ -168,8 +174,8 @@
     "description": "The character deals 15% more Ice DMG after a 3-Ping. Stacks up to 4 times. Lasts 8s. Duration resets every time the effect is triggered."
   },
   "融点過負荷": {
-    "name": "Fiery Blossom",
-    "description": "The character's Fire DMG increases by 45% for 5s after every 3-Ping, stacking up to 3 times."
+    "name": "Fusion Overload",
+    "description": "3-Pings will give your character 45% Fire DMG for 5s (max 3 stacks). Additional triggers will refresh the duration."
   },
   "万世寒淵": {
     "name": "Abyss of Tabula Akasha",
@@ -180,8 +186,8 @@
     "description": "The character gains 80% CRIT DMG dealt for 8s every time when healed. Duration resets every time it is triggered."
   },
   "秒速奇術": {
-    "name": "Rapid Trick",
-    "description": "Physical DMG increases by 40% for 4s after a 3-Ping and gain 1 Red Signal Orb."
+    "name": "Quick Trick",
+    "description": "3-Pings will give your character 40% Physical DMG for 4s and grant 1 Red Orb."
   },
   "闇詠再生": {
     "name": "Dark Regeneration",
@@ -221,7 +227,10 @@
   },
   "超離電荷": {
     "name": "Hyper Charge",
-    "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam."
+    "description": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG. Meanwhile, gains 1 Red Orb every time when activating the Plasma Beam.",
+    "variants": {
+      "隊員の与雷属性ダメージが30%上昇し、電束ダメージが40%上昇": "The character deals 30% more Lightning DMG and 40% more Plasma Beam DMG."
+    }
   },
   "余剰電力": {
     "name": "Electro Overflow",
@@ -245,7 +254,10 @@
   },
   "凝氷極寒": {
     "name": "Harrowing Freeze",
-    "description": "Character deals 60% more Glaciation DMG for 8s every after a 3-Ping. Duration resets every time it is triggered."
+    "description": "Character deals 60% more Glaciation DMG for 8s every after a 3-Ping. Duration resets every time it is triggered.",
+    "variants": {
+      "出撃後の12秒間、極氷ダメージが60%上昇": "Character gains a 60% Glaciation DMG Bonus for 12s after entering the battlefield."
+    }
   },
   "熾炎の舞": {
     "name": "Flame Dance",
@@ -306,5 +318,69 @@
   "斬徹裂鋒": {
     "name": "Rending Edge",
     "description": "The character deals 80% more CRIT DMG for 15s after being switched in. Duration resets every time it is triggered."
+  },
+  "霜滞演算": {
+    "name": "Frost Lag Calculation",
+    "description": "Upon entering the Matrix, 3-Pings will give your character 60% Extra DMG for 8s. Additional triggers will refresh the duration."
+  },
+  "辉蓝流星": {
+    "name": "Azure Star",
+    "description": "After a blue orb ping, your character's Basic Attack gains 80% DMG for 6s. Additional triggers will refresh the duration."
+  },
+  "独域": {
+    "name": "Uniframe",
+    "description": "Speed Attack increases your character's DMG by 30% and reflecting increases Ice DMG by 30%. Additional triggers refresh the duration."
+  },
+  "暗影涌动": {
+    "name": "Surging Shadow",
+    "description": "3-Pings will give your character 15% Dark DMG for 8s (max 4 stacks). Additional triggers will refresh the duration."
+  },
+  "复刃叠击": {
+    "name": "Folding Blade",
+    "description": "Each ping increases your character gains 10% CRIT Rate and 20% CRIT DMG for 3s (max 10 stacks). Additional triggers will refresh the duration."
+  },
+  "冷冽寒霜": {
+    "name": "Cold Frost",
+    "description": "Upon entering the field, the character gains 60% Basic Attack Ice DMG Bonus and 20% 3-Ping Ice DMG Bonus for 8s."
+  },
+  "炙焰熔煅": {
+    "name": "Blazing Furnace",
+    "description": "Every time upon dealing damage via Basic Attack, gains 5% Signature Move Extra DMG Bonus for 3s. Can be stacked up to 15 times. The duration will refresh whenever it is triggered."
+  },
+  "叱咤雷鸣": {
+    "name": "Thunderous Lightning",
+    "description": "Upon entering the field, the character gains 50% Lightning DMG Bonus for 3s and 30% Lightning DMG Bonus for 5s after casting the Signature Move."
+  },
+  "破极倍击": {
+    "name": "Extreme Strike",
+    "description": "Physical DMG by the Signature Move is guaranteed to be critical. Meanwhile, CRIT DMG Bonus increases by 200%."
+  },
+  "无光掠影": {
+    "name": "Shadowy Reflection",
+    "description": "3-Pings will cause basic attacks to deal bonus Dark damage equal to 40% of the character's ATK for 6s."
+  },
+  "熔点超载": {
+    "name": "Fusion Overload",
+    "description": "3-Pings will give your character 45% Fire DMG for 5s (max 3 stacks). Additional triggers will refresh the duration."
+  },
+  "速攻戏法": {
+    "name": "Quick Trick",
+    "description": "3-Pings will give your character 40% Physical DMG for 4s and grant 1 Red Orb."
+  },
+  "暗咏再生": {
+    "name": "Dark Regeneration",
+    "description": "After healing, Dark DMG of Signature Moves is increased by 30% for both the healer and the healed unit."
+  },
+  "深痕邃意": {
+    "name": "Scarred Notion",
+    "description": "CRIT Rate and CRIT DMG increase by 30% and 100% for 10s after triggering Matrix."
+  },
+  "启明刻焰": {
+    "name": "Fire of Enlightenment",
+    "description": "3-Pings performed within 8s after the character enters the battlefield deal 50% more Fire DMG."
+  },
+  "掣电狂怒": {
+    "name": "Electro Rage",
+    "description": "Character gains an 80% Lightning DMG bonus for 8s every upon entering the battlefield."
   }
 }

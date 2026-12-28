@@ -24,6 +24,8 @@ class WarzoneService:
         self.elem_by_name = {}
         self.type_by_desc = {}
         self.type_by_prefix = {}
+        self.buff_text_by_id = {}
+        self.description_by_prefix = {}
         self._load_zones_db()
         self._load_logo_and_weather_maps()
 
@@ -55,6 +57,8 @@ class WarzoneService:
             self.elem_by_name = elem_data.get("by_name", {})
             self.type_by_desc = elem_data.get("type_by_description", {})
             self.type_by_prefix = elem_data.get("type_by_prefix", {})
+            self.buff_text_by_id = elem_data.get("buff_text_by_id", {})
+            self.description_by_prefix = elem_data.get("description_by_prefix", {})
 
     def get_logo_url(self, buff_id=None, buff_name: str = "") -> str:
         if buff_id is not None and str(buff_id) in self.logo_by_buff_id:
@@ -70,6 +74,15 @@ class WarzoneService:
             return self.elem_by_name[buff_name]
         return buff_name or "Unknown"
 
+    @staticmethod
+    def _description_prefix(description: str) -> str:
+        return description.replace("：", ":").split(":", 1)[0].strip().lower()
+
+    def translate_zone_description(self, description: str) -> str:
+        # Kata pembukanya tetap, tapi kalimat setelahnya sering beda tipis antar zone.
+        prefix = self._description_prefix(description)
+        return self.description_by_prefix.get(prefix, description)
+
     def get_zone_type(self, description: str) -> str:
         if not description:
             return "Unknown"
@@ -77,7 +90,7 @@ class WarzoneService:
         if desc_clean in self.type_by_desc:
             return self.type_by_desc[desc_clean]
         # Match by prefix before ':' or '：'
-        prefix = desc_clean.replace("：", ":").split(":", 1)[0].strip().lower()
+        prefix = self._description_prefix(desc_clean)
         if prefix in self.type_by_prefix:
             return self.type_by_prefix[prefix]
         return "Unknown"
@@ -175,10 +188,10 @@ class WarzoneService:
     def get_warzone_sheet_data(self, server="jp", id="current", challenge=None) -> dict:
         """
         Ambil data warzone berdasarkan server ('jp' atau 'cn') dan activity id ('current' atau angka),
-        terjemahkan zone, buffs (Environment), weathers (Buff), elemen, tipe, dan logo URL.
+        terjemahkan buffs (Environment), weathers (Buff), elemen, tipe, dan logo URL.
+        Tiap bagian diterjemahkan sendiri, bukan lewat zone ID, karena zone ID baru
+        biasanya cuma kombinasi baru dari bagian yang sudah dikenal.
         """
-        if not self.zones_by_id:
-            self._load_zones_db()
         if not self.logo_by_buff_id or not self.weather_map or not self.elem_by_buff_id:
             self._load_logo_and_weather_maps()
 
@@ -195,25 +208,22 @@ class WarzoneService:
 
         for raw_zone in wz.get("area", {}).get("zones", []):
             zid = raw_zone.get("id")
-            try:
-                mapped_zone = self.zones_by_id[str(zid)]
-                zone_name = mapped_zone.get("name", "Unknown Zone")
-                zone_desc = mapped_zone.get("description", "No description")
-                raw_buffs = mapped_zone.get("buffs", [])
-            except KeyError:
-                untranslated_zone_ids.append(zid)
-                zone_name = raw_zone.get("name", "Unknown Zone")
-                zone_desc = raw_zone.get("description", "No description")
-                raw_buffs = raw_zone.get("buffs", [])
+            zone_desc = self.translate_zone_description(
+                raw_zone.get("description") or "No description"
+            )
+            zone_type = self.get_zone_type(zone_desc)
+            is_translated = zone_type != "Unknown"
 
             parts_env = []
             elem_names = []
-            for b in raw_buffs:
+            for b in raw_zone.get("buffs", []):
                 bid = b.get("id")
-                bname = b.get("name", zone_name)
-                if bname == "Loop of Fire":
-                    bname = "Cycle of Fire"
-                bdesc = b.get("description", "")
+                text = self.buff_text_by_id.get(str(bid))
+                if text is None:
+                    is_translated = False
+                    text = b
+                bname = text.get("name", "Unknown Zone")
+                bdesc = text.get("description", "")
                 logo_url = self.get_logo_url(buff_id=bid, buff_name=bname)
                 elem = self.get_element_name(buff_id=bid, buff_name=bname)
                 elem_names.append(elem)
@@ -227,8 +237,12 @@ class WarzoneService:
                     }
                 )
 
+            if not is_translated:
+                untranslated_zone_ids.append(zid)
             element_label = "/".join(elem_names) if elem_names else "Unknown"
-            zone_type = self.get_zone_type(zone_desc)
+            zone_name = (
+                parts_env[0]["name"] if len(parts_env) == 1 else "Entropic Distortion"
+            )
 
             parts_weather = []
             for w in raw_zone.get("weathers", []):
@@ -236,7 +250,10 @@ class WarzoneService:
                 try:
                     mapped_w = self.weather_map[w_raw_name]
                     w_name = mapped_w["name"]
-                    w_desc = mapped_w["description"]
+                    # Efek weather bisa berubah tanpa ganti nama.
+                    w_desc = mapped_w.get("variants", {}).get(
+                        w.get("description"), mapped_w["description"]
+                    )
                 except KeyError:
                     untranslated_weathers.append(w_raw_name)
                     w_name = w_raw_name
