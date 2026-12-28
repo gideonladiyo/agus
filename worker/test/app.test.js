@@ -121,7 +121,8 @@ test("comparetotal", async () => {
   assert.equal((await run("comparetotal", { runs: "1 1 1 vs 1 1 1" })).embeds[0].fields[2].value, "Draw");
   assert.match((await run("comparetotal", { runs: "1 1 1" })).content, /^Format/);
   assert.match((await run("comparetotal", { runs: "1 1 vs 1 1 1" })).content, /3 numbers/);
-  assert.equal((await run("comparetotal", { runs: "a b c vs 1 1 1" })).content, "Invalid input format");
+  assert.match((await run("comparetotal", { runs: "a b c vs 1 1 1" })).content, /0 to 60/);
+  assert.match((await run("comparetotal", { runs: "1 1 61 vs 1 1 1" })).content, /0 to 60/);
 });
 
 test("csv: kutip, koma, dan baris baru di dalam field", () => {
@@ -135,7 +136,7 @@ test("boss", async () => {
   routes["export?format=csv&gid=1378072876"] = () => new Response(sheet);
   await post(interaction("boss", { name: " LUNA " }));
   const [embed] = edited().embeds;
-  assert.equal(embed.title, "⚔️ Boss **Luna**");
+  assert.equal(embed.title, "Luna");
   assert.deepEqual(embed.fields.map((f) => f.value), ["Final ice, damage", "5.19s", "1.000", "2,000 + 800", "-"]);
 });
 
@@ -146,7 +147,7 @@ test("bossib", async () => {
   routes["export?format=csv&gid=215045662"] = () => new Response(sheet);
   await post(interaction("bossib", { name: "MoonEater" }));
   const [embed] = edited().embeds;
-  assert.equal(embed.title, "⚔️ Boss **Moon Eater**");
+  assert.equal(embed.title, "Moon Eater");
   assert.deepEqual(embed.fields.map((f) => f.value), ["3.30s", "80,000,000", "120,000,000"]);
   calls = [];
   await post(interaction("bossib", { name: "list" }));

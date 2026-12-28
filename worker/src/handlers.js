@@ -13,30 +13,28 @@ const BOSS_LIST_IMAGE =
   "https://assets.huaxu.app/browse/glb/image/uifubenchallengemapboss/bosssingleimghard.png";
 
 export const ERROR_MESSAGE =
-  "Ada yang gagal diproses. Coba cek lagi perintahnya atau buka `/help`.";
+  "Perintahnya gagal diproses. Cek formatnya di `/help`. Kalau sudah benar, coba ulang beberapa menit lagi.";
 
 const text = (content) => ({ content });
 const embed = (data) => ({ embeds: [data] });
 const capitalize = (value) => value[0].toUpperCase() + value.slice(1);
 
 const HELP_FIELDS = [
-  ["/help", "Show this command list."],
-  ["/ult <difficulty> <time>", "Show the Ultimate PPC score for a difficulty and clear time in seconds."],
-  ["/ulttotal <knight> <chaos> <hell>", "Calculate the total Ultimate PPC score from the three clear times in seconds."],
-  ["/adv <difficulty> <time>", "Show the Advanced PPC score for a difficulty and clear time in seconds."],
-  ["/advtotal <knight> <chaos> <hell>", "Calculate the total Advanced PPC score from the three clear times in seconds."],
-  ["/ib <timer> <buff>", "Calculate the Intensive Battle score using a timer and buff."],
-  ["/comparetotal <runs> vs <runs>", "Compare the total scores of two or more PPC runs. Enter each run as Knight, Chaos, and Hell times."],
-  ["/boss <name|list>", "Show boss stats, or enter `list` to see the available boss names and slugs."],
-  ["/bossib <name|list>", "Show Intensive Battle boss stats, or enter `list` to see the available boss names and slugs."],
-  ["/team <element> <mode> or /team <meta|f2p>", "Show a team image by element and mode, or a full list."],
-  ["/predwz", "Show the latest Warzone & PPC prediction."],
+  ["/ult <difficulty> <time>", "Ultimate PPC score for one difficulty. Time is in seconds, 60 at most."],
+  ["/ulttotal <knight> <chaos> <hell>", "Ultimate PPC total from your three clear times."],
+  ["/adv <difficulty> <time>", "Advanced PPC score for one difficulty."],
+  ["/advtotal <knight> <chaos> <hell>", "Advanced PPC total from your three clear times."],
+  ["/comparetotal <runs> vs <runs>", "Which side has the higher Ultimate PPC total, and by how much. Write each run as Knight Chaos Hell, like `8 9 10 vs 9 9 9`."],
+  ["/ib <timer> <buff>", "Intensive Battle score for a clear time with the 15.5% or 25% buff."],
+  ["/boss <slug|list>", "PPC boss HP, weakness, and start time. `/boss list` gives you the slugs."],
+  ["/bossib <slug|list>", "Intensive Battle boss HP (base and buffed) and start time. `/bossib list` gives you the slugs."],
+  ["/team <element> <mode> or /team <meta|f2p>", "Team image for one element, like `/team fire meta`. `/team meta` and `/team f2p` show the full list."],
+  ["/predwz", "Warzone and PPC prediction from the JP server, updated Mondays around 04:00 WIB."],
 ];
 
 function help() {
   return embed({
-    title: "Help",
-    description: "Available commands:",
+    title: "Agus commands",
     color: RED,
     fields: HELP_FIELDS.map(([name, value]) => ({ name, value })),
   });
@@ -46,7 +44,7 @@ const score = (type) => ({ difficulty, time }, { scores }) => {
   if (time > 60) return text("Timer must be 60 seconds or less.");
   const stage = capitalize(difficulty);
   return embed({
-    title: `${stage} ${time}s score:`,
+    title: `${capitalize(type)} ${stage} score at ${time}s`,
     description: `**${scores.get(type, stage, time)}**`,
     color: RED,
   });
@@ -55,7 +53,7 @@ const score = (type) => ({ difficulty, time }, { scores }) => {
 const total = (type) => ({ knight, chaos, hell }, { scores }) => {
   if (Math.max(knight, chaos, hell) > 60) return text("Each timer must be 60 seconds or less.");
   return embed({
-    title: "Total score:",
+    title: `${capitalize(type)} PPC total`,
     description: `**${scores.total(type, knight, chaos, hell)}**`,
     color: RED,
   });
@@ -88,16 +86,16 @@ function comparetotal({ runs }, { scores }) {
   try {
     [left, right] = sides.map((side) => parseRuns(side, scores));
   } catch {
-    return text("Invalid input format");
+    return text("Times must be whole numbers from 0 to 60, like `8 9 10 vs 9 9 9`.");
   }
   const diff = left.sum - right.sum;
   const result = diff === 0 ? "Draw" : `${diff > 0 ? "Left" : "Right"} wins **+${Math.abs(diff)}**`;
   return embed({
-    title: "Score comparison",
+    title: "Ultimate PPC comparison",
     color: BLUE,
     fields: [
-      { name: "LEFT", value: left.value, inline: true },
-      { name: "RIGHT", value: right.value, inline: true },
+      { name: "Left", value: left.value, inline: true },
+      { name: "Right", value: right.value, inline: true },
       { name: "Result", value: result, inline: true },
     ],
   });
@@ -105,7 +103,7 @@ function comparetotal({ runs }, { scores }) {
 
 function ib({ timer, buff }) {
   return embed({
-    title: `Intensive Battle ${timer}s score:`,
+    title: `Intensive Battle score at ${timer}s`,
     description: `**${intensiveBattleScore(timer, buff)}**`,
     color: RED,
   });
@@ -130,10 +128,10 @@ const bossStats = ({ gid, command, listTitle, listImage, fields, footer }) => as
 
   const data = bosses.find((row) => row.slug.trim().toLowerCase() === slug);
   if (!data) {
-    return text(`Boss data not found, please use command /${command} list to see list of bosses`);
+    return text(`No boss with that slug. Type \`/${command} list\` to see them all.`);
   }
   return embed({
-    title: `⚔️ Boss **${data.boss}**`,
+    title: data.boss,
     color: RED,
     fields: fields(data),
     ...(data.img_url && { image: { url: data.img_url } }),
@@ -141,33 +139,33 @@ const bossStats = ({ gid, command, listTitle, listImage, fields, footer }) => as
   });
 };
 
-const startTime = (data) => field("⏳ Start Time", data.start_time && `${data.start_time}s`);
+const startTime = (data) => field("Start time", data.start_time && `${data.start_time}s`);
 
 const boss = bossStats({
   gid: PPC_BOSS_GID,
   command: "boss",
-  listTitle: "List PPC Bosses:",
+  listTitle: "PPC bosses",
   listImage: BOSS_LIST_IMAGE,
   fields: (data) => [
-    field("🔥 Weakness", data.weakness),
+    field("Weakness", data.weakness),
     startTime(data),
-    field("🛡️ Knight", data.knight, true),
-    field("💀 Chaos", data.chaos, true),
-    field("🔥 Hell", data.hell, true),
+    field("Knight HP", data.knight, true),
+    field("Chaos HP", data.chaos, true),
+    field("Hell HP", data.hell, true),
   ],
-  footer: "PPC Boss Stats",
+  footer: "PPC boss",
 });
 
 const bossib = bossStats({
   gid: IB_BOSS_GID,
   command: "bossib",
-  listTitle: "List Intensive Battle Bosses:",
+  listTitle: "Intensive Battle bosses",
   fields: (data) => [
     startTime(data),
-    field("❤️ Base HP", data.base_hp, true),
-    field("💪 Buffed HP", data.buffed_hp, true),
+    field("Base HP", data.base_hp, true),
+    field("Buffed HP", data.buffed_hp, true),
   ],
-  footer: "Intensive Battle Boss Stats",
+  footer: "Intensive Battle boss",
 });
 
 async function team({ target, mode }, { env }) {
@@ -179,11 +177,14 @@ async function team({ target, mode }, { env }) {
 
   const { images } = await getManifest(env, "team");
   const file = images[variant ? `${element} ${variant}` : element];
-  if (!file) return text(`Team \`${target} ${mode ?? ""}\` tidak ditemukan di sheet \`meta_team\`.`);
+  if (!file) {
+    const name = [target, mode].filter(Boolean).join(" ");
+    return text(`Team \`${name}\` tidak ditemukan. Cek daftarnya di \`/team meta\` atau \`/team f2p\`.`);
+  }
   return embed({
     title: variant
       ? `${capitalize(element)} ${capitalize(variant)} Team`
-      : `${element.toUpperCase()} Team List`,
+      : `${element === "f2p" ? "F2P" : "Meta"} Team List`,
     color: BLUE,
     image: { url: assetUrl(env, "team", file) },
   });
