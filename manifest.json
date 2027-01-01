@@ -1,0 +1,31 @@
+{
+  "images": {
+    "dark f2p": "dark_f2p-11d3da91db6f.png",
+    "dark meta": "dark_meta-18b1a8603e6c.png",
+    "darkflow f2p": "darkflow_f2p-d730b2781dbe.png",
+    "darkflow meta": "darkflow_meta-e49c5a2f781c.png",
+    "f2p": "f2p-748574d5f429.png",
+    "fire f2p": "fire_f2p-196cf2179b5f.png",
+    "fire meta": "fire_meta-76d0252400f5.png",
+    "glacio f2p": "glacio_f2p-7d9d29017ee2.png",
+    "glacio meta": "glacio_meta-755827dfc7b0.png",
+    "ice f2p": "ice_f2p-a4bd6743cf32.png",
+    "ice meta": "ice_meta-7f3c65e3f2cc.png",
+    "ignition f2p": "ignition_f2p-79c74a42e7f3.png",
+    "ignition meta": "ignition_meta-d693509c3825.png",
+    "lightning f2p": "lightning_f2p-844238041115.png",
+    "lightning meta": "lightning_meta-b8d8ed31cc01.png",
+    "meta": "meta-f50a4d539793.png",
+    "nihil f2p": "nihil_f2p-abee79d33d98.png",
+    "nihil meta": "nihil_meta-99e0712b94f7.png",
+    "physical f2p": "physical_f2p-b99ed25b3e3b.png",
+    "physical meta": "physical_meta-54cd8960efe9.png",
+    "plasma f2p": "plasma_f2p-835f7b72283e.png",
+    "plasma meta": "plasma_meta-5657dbec997f.png",
+    "raydiance f2p": "raydiance_f2p-b679aafa436c.png",
+    "raydiance meta": "raydiance_meta-88dd2fc5d9ab.png",
+    "trueslash f2p": "trueslash_f2p-ac7f56aa1a35.png",
+    "trueslash meta": "trueslash_meta-c6ec52d15d64.png"
+  },
+  "updated_at": "2027-01-02T01:01:21+07:00"
+}
